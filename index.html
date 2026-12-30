@@ -804,7 +804,7 @@
     }
     function collectCalendarEvents() {
       const events = [];
-      (appData.books || []).filter(b => b.hasMeeting || b.meetingDate).forEach(b => {
+      (appData.books || []).filter(b => b.hasMeeting === true && b.meetingDate).forEach(b => {
         const isoStart = toISOInputDate(b.meetingDate); if (!isoStart) return;
         const isoEnd = toISOInputDate(b.meetingEndDate) || isoStart;
         events.push({ id: b.id, isoDate: isoStart, isoEndDate: isoEnd >= isoStart ? isoEnd : isoStart, dateDisplay: formatDateRangeBE(b.meetingDate, b.meetingEndDate), title: b.subject, agency: b.agency || '', recipient: b.recipient || '', details: b.details || '', time: b.meetingTime || '-', mode: b.meetingMode || 'Onsite', location: b.meetingLocation || '-', people: b.assignees || [], ackList: b.ackList || [], lineAckNames: b.lineAckNames || [], ackDetails: b.ackDetails || [], source: 'หนังสือรับ', fileUrl: b.fileUrl || '' });
