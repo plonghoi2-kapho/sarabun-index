@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>งานสารบรรณ รพ.สต.ปล่องหอย</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Prompt', sans-serif;
+      background: linear-gradient(135deg, #e0f2fe 0%, #dcfce7 45%, #ffedd5 80%, #ffe4e6 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: #0f172a;
+    }
+    .glass { background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(10px); }
+    .gradient-header { background: linear-gradient(90deg, #0369a1 0%, #0284c7 30%, #059669 65%, #ea580c 100%); }
+    .hidden-el { display: none !important; }
+    .book-table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+    .book-table th, .book-table td { overflow-wrap: anywhere; word-break: break-word; }
+
+    body[data-role="book_admin"] .full-admin-only-el,
+    body[data-role="guest"] .full-admin-only-el,
+    body:not([data-role]) .full-admin-only-el {
+      display: none !important;
+    }
+    body[data-role="guest"] .admin-only-el,
+    body:not([data-role]) .admin-only-el {
+      display: none !important;
+    }
+
+    .pill-3d {
+      display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 9999px;
+      font-size: 11px; font-weight: 600;
+      box-shadow: 0 2px 4px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+    }
+    .pill-orange { background: linear-gradient(180deg, #ffedd5 0%, #fdba74 100%); color: #7c2d12; border-color: #fb923c; }
+    .pill-sky    { background: linear-gradient(180deg, #e0f2fe 0%, #7dd3fc 100%); color: #0c4a6e; border-color: #38bdf8; }
+    .pill-emerald{ background: linear-gradient(180deg, #d1fae5 0%, #6ee7b7 100%); color: #064e3b; border-color: #34d399; }
+    .pill-rose   { background: linear-gradient(180deg, #ffe4e6 0%, #fda4af 100%); color: #881337; border-color: #fb7185; }
+    .pill-amber  { background: linear-gradient(180deg, #fef3c7 0%, #fcd34d 100%); color: #78350f; border-color: #fbbf24; }
+    .pill-teal   { background: linear-gradient(180deg, #ccfbf1 0%, #5eead4 100%); color: #134e4a; border-color: #2dd4bf; }
+    .pill-violet { background: linear-gradient(180deg, #ede9fe 0%, #c4b5fd 100%); color: #4c1d95; border-color: #a78bfa; }
+
+    .btn-3d {
+      box-shadow: 0 2px 4px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      transition: transform 0.12s ease, filter 0.12s ease;
+    }
+    .btn-3d:hover { transform: translateY(-1px); filter: brightness(0.97); }
+    .today-cell {
+      border-color: #ea580c !important;
+      background: linear-gradient(180deg, #fff7ed 0%, #ffedd5 100%) !important;
+    }
+  </style>
+</head>
+<body class="text-slate-900" data-role="guest">
+  <div id="mainApp" class="pb-12">
+    <header class="gradient-header text-white shadow-lg sticky top-0 z-30">
+      <div class="w-full max-w-[1600px] mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 bg-white/25 rounded-xl flex items-center justify-center text-xl shrink-0">
+            <i class="fa-solid fa-file-signature"></i>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-base sm:text-lg font-bold leading-tight truncate">งานสารบรรณ โรงพยาบาลส่งเสริมสุขภาพตำบลปล่องหอย</h1>
+            <p class="text-xs text-sky-50 font-medium truncate">อำเภอกะพ้อ จังหวัดปัตตานี</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="adminBadge" class="hidden-el px-3 py-1 rounded-full bg-emerald-400/30 border border-emerald-100/70 text-xs font-semibold">
+            <i class="fa-solid fa-shield-check mr-1"></i><span id="adminBadgeText">โหมด Admin</span>
+          </span>
+          <button id="btnOpenAdminModal" onclick="openAdminModal()" class="px-3.5 py-1.5 rounded-xl bg-white/25 hover:bg-white/35 text-xs sm:text-sm font-semibold btn-3d">
+            <i class="fa-solid fa-lock mr-1"></i>เข้าสู่โหมด Admin
+          </button>
+          <button id="btnExitAdmin" onclick="exitAdminMode()" class="admin-only-el hidden-el px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-xs sm:text-sm font-semibold btn-3d">
+            <i class="fa-solid fa-right-from-bracket mr-1"></i>ออกจาก Admin
+          </button>
+        </div>
+      </div>
+
+      <div class="w-full max-w-[1600px] mx-auto px-4 flex gap-2 flex-wrap pb-2">
+        <button onclick="switchTab('dashboard')" id="tab-dashboard" class="tab-btn px-4 py-1.5 rounded-t-xl text-sm font-semibold bg-white text-sky-800 shadow-sm">
+          <i class="fa-solid fa-chart-pie mr-1"></i>แดชบอร์ด & รายการหนังสือ
+        </button>
+        <button onclick="switchTab('calendar')" id="tab-calendar" class="tab-btn px-4 py-1.5 rounded-t-xl text-sm font-semibold bg-white/20 text-white hover:bg-white/30">
+          <i class="fa-solid fa-calendar-days mr-1"></i>ปฏิทินกิจกรรม
+        </button>
+        <button onclick="requireAdminTab('addBook')" id="tab-addBook" class="admin-only-el hidden-el tab-btn px-4 py-1.5 rounded-t-xl text-sm font-semibold bg-white/20 text-white hover:bg-white/30">
+          <i class="fa-solid fa-file-circle-plus mr-1"></i>ลงรับหนังสือ (PDF)
+        </button>
+        <button onclick="requireFullAdminTab('meeting')" id="tab-meeting" class="full-admin-only-el hidden-el tab-btn px-4 py-1.5 rounded-t-xl text-sm font-semibold bg-white/20 text-white hover:bg-white/30">
+          <i class="fa-solid fa-bell mr-1"></i>แจ้งเตือนประชุม (LINE)
+        </button>
+        <button onclick="requireFullAdminTab('users')" id="tab-users" class="full-admin-only-el hidden-el tab-btn px-4 py-1.5 rounded-t-xl text-sm font-semibold bg-white/20 text-white hover:bg-white/30">
+          <i class="fa-solid fa-users-gear mr-1"></i>จัดการรายชื่อ & LINE
+        </button>
+      </div>
+    </header>
+
+    <main class="w-full max-w-[1600px] mx-auto px-3 sm:px-5 mt-5 space-y-5">
+      <section id="sec-dashboard" class="space-y-5">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3" id="kpiContainer"></div>
+
+        <div class="glass rounded-2xl p-4 shadow-md border border-sky-200 flex flex-wrap gap-3 items-center justify-between">
+          <div class="relative flex-1 min-w-[220px]">
+            <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-sky-600"></i>
+            <input type="text" id="searchInput" oninput="renderBooksTable()" placeholder="ค้นหาเลขที่รับ, ที่ ปน..., ลงวันที่, เรื่อง, หน่วยงาน..." class="w-full pl-9 pr-4 py-2 rounded-xl border border-sky-300 focus:ring-2 focus:ring-sky-500 outline-none text-sm bg-white text-slate-900">
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <select id="filterFiscal" onchange="renderDashboard()" class="px-3 py-2 rounded-xl border border-sky-400 text-sm bg-sky-50 text-sky-950 font-semibold outline-none">
+              <option value="ALL">ทุกปีงบประมาณ</option>
+            </select>
+            <select id="filterPerson" onchange="renderBooksTable()" class="px-3 py-2 rounded-xl border border-emerald-400 text-sm bg-emerald-50 text-emerald-950 font-semibold outline-none">
+              <option value="ALL">ผู้รับผิดชอบ: ทั้งหมด</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="glass rounded-2xl shadow-lg border border-sky-200 overflow-x-auto">
+          <table class="book-table min-w-[920px] text-xs sm:text-sm text-left">
+            <colgroup>
+              <col style="width: 6%;">
+              <col style="width: 9%;">
+              <col style="width: 8%;">
+              <col style="width: 31%;">
+              <col style="width: 8%;">
+              <col style="width: 11%;">
+              <col style="width: 10%;">
+              <col style="width: 11%;">
+              <col style="width: 6%;">
+            </colgroup>
+            <thead class="bg-gradient-to-r from-sky-700 via-emerald-700 to-orange-600 text-white">
+              <tr>
+                <th class="px-2.5 py-3 font-semibold">เลขที่รับ</th>
+                <th class="px-2.5 py-3 font-semibold">ที่</th>
+                <th class="px-2.5 py-3 font-semibold">ลงวันที่</th>
+                <th class="px-3.5 py-3 font-semibold">เรื่อง / หน่วยงาน / นัดหมาย</th>
+                <th class="px-2.5 py-3 font-semibold">วันที่ลงรับ</th>
+                <th class="px-2.5 py-3 font-semibold">เรียน</th>
+                <th class="px-2.5 py-3 font-semibold">ผู้รับผิดชอบ</th>
+                <th class="px-2.5 py-3 font-semibold">แจ้งเตือน & รับทราบ</th>
+                <th class="px-2.5 py-3 font-semibold text-center">จัดการ</th>
+              </tr>
+            </thead>
+            <tbody id="booksTableBody" class="divide-y divide-sky-100"></tbody>
+          </table>
+          <div id="emptyBooks" class="text-center py-10 text-slate-600 hidden-el">
+            <i class="fa-regular fa-folder-open text-4xl mb-2"></i>
+            <p>ไม่พบข้อมูลหนังสือที่ตรงกับเงื่อนไข</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="sec-calendar" class="hidden-el space-y-5">
+        <div class="glass rounded-2xl p-5 shadow-md border border-sky-200 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2 flex-wrap">
+              <button onclick="shiftEventCal(-1)" class="px-3 py-1.5 rounded-xl bg-sky-100 text-sky-900 text-sm font-semibold btn-3d"><i class="fa-solid fa-chevron-left"></i></button>
+              <h2 id="eventCalTitle" class="text-lg font-bold text-sky-950 min-w-[190px] text-center"></h2>
+              <button onclick="shiftEventCal(1)" class="px-3 py-1.5 rounded-xl bg-sky-100 text-sky-900 text-sm font-semibold btn-3d"><i class="fa-solid fa-chevron-right"></i></button>
+              <button onclick="jumpEventCalToday()" class="px-3 py-1.5 rounded-xl bg-orange-100 text-orange-950 border border-orange-300 text-xs font-bold btn-3d">วันนี้</button>
+            </div>
+            <div class="flex flex-wrap gap-2 items-center">
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-violet-300 bg-violet-50 text-violet-950 text-xs font-semibold cursor-pointer">
+                <input type="checkbox" id="calToggleHolidays" checked onchange="renderEventCalendar()" class="w-3.5 h-3.5 accent-violet-600">
+                <span>แสดงวันสำคัญ</span>
+              </label>
+              <select id="calFilterPerson" onchange="renderEventCalendar()" class="px-3 py-1.5 rounded-xl border border-emerald-300 text-sm bg-emerald-50 text-emerald-950 font-medium">
+                <option value="ALL">ผู้เข้าร่วม: ทั้งหมด</option>
+              </select>
+              <select id="calFilterMode" onchange="renderEventCalendar()" class="px-3 py-1.5 rounded-xl border border-orange-300 text-sm bg-orange-50 text-orange-950 font-medium">
+                <option value="ALL">รูปแบบ: ทั้งหมด</option>
+                <option value="Onsite">Onsite</option>
+                <option value="Online">Online</option>
+                <option value="-">-</option>
+                <option value="HOLIDAY">วันสำคัญทางราชการ</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-7 gap-1.5 text-center text-xs font-bold text-sky-900">
+            <div class="text-rose-700">อา</div><div>จ</div><div>อ</div><div>พ</div><div>พฤ</div><div>ศ</div><div class="text-sky-700">ส</div>
+          </div>
+          <div id="eventCalGrid" class="grid grid-cols-7 gap-1.5 text-xs"></div>
+        </div>
+
+        <div id="eventDetailBox" class="glass rounded-2xl p-5 shadow-md border border-emerald-200">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="font-bold text-slate-900"><i class="fa-solid fa-list-check text-emerald-700 mr-2"></i>กิจกรรมและสถานะการรับทราบของวันที่เลือก</h3>
+            <span id="calendarLockBadge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-300">โหมดอ่านอย่างเดียว</span>
+          </div>
+          <div id="eventDetailList" class="space-y-3 text-sm text-slate-700">กำลังโหลดข้อมูล...</div>
+        </div>
+      </section>
+
+      <section id="sec-addBook" class="admin-only-el hidden-el">
+        <div class="glass rounded-2xl shadow-lg border border-sky-200 p-6 max-w-5xl mx-auto">
+          <div class="flex items-center justify-between mb-4">
+            <h2 id="bookFormTitle" class="text-lg font-bold text-sky-800"><i class="fa-solid fa-file-pdf text-rose-600 mr-2"></i>ลงรับหนังสือราชการใหม่</h2>
+            <button type="button" onclick="resetBookForm()" class="text-xs px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 font-semibold text-slate-800">ล้างฟอร์ม</button>
+          </div>
+
+          <div id="dropZone" onclick="document.getElementById('pdfFileInput').click()" class="border-2 border-dashed border-sky-400 bg-sky-50 hover:bg-sky-100 rounded-2xl p-6 text-center cursor-pointer transition mb-5">
+            <input type="file" id="pdfFileInput" accept="application/pdf" class="hidden" onchange="handlePdfSelected(this.files[0])">
+            <i class="fa-solid fa-cloud-arrow-up text-4xl text-sky-600 mb-2"></i>
+            <p class="font-semibold text-sky-950">คลิกหรือลากไฟล์ PDF มาวางที่นี่</p>
+            <p id="uploadStatus" class="text-xs font-semibold text-emerald-800 mt-2"></p>
+          </div>
+
+          <form onsubmit="handleSaveBook(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <input type="hidden" id="bookId">
+            <input type="hidden" id="bookFileUrl">
+            <input type="hidden" id="bookFileId">
+
+            <div>
+              <label class="block text-sm font-semibold text-slate-800 mb-1">เลขที่รับ *</label>
+              <input type="text" id="bookReceiveNo" required class="w-full px-3 py-2 rounded-xl border border-emerald-300 outline-none">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-800 mb-1">ที่ (เลขที่หนังสือ)</label>
+              <input type="text" id="bookNo" class="w-full px-3 py-2 rounded-xl border border-sky-300 outline-none">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-800 mb-1">ลงวันที่ (วว-ดด-พ.ศ.)</label>
+              <div class="flex items-center gap-1.5">
+                <input type="text" id="bookSentDate" placeholder="22-12-2569" class="w-full px-3 py-2 rounded-xl border border-sky-300 bg-white outline-none">
+                <button type="button" onclick="openThaiCalendar('bookSentDate')" class="px-3 py-2 rounded-xl border border-sky-300 bg-sky-50 text-sky-800"><i class="fa-regular fa-calendar-days"></i></button>
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-800 mb-1">วันที่ลงรับหนังสือ (วว-ดด-พ.ศ.) *</label>
+              <div class="flex items-center gap-1.5">
+                <input type="text" id="bookReceiveDate" required placeholder="22-12-2569" class="w-full px-3 py-2 rounded-xl border border-emerald-300 bg-white outline-none">
+                <button type="button" onclick="openThaiCalendar('bookReceiveDate')" class="px-3 py-2 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-800"><i class="fa-regular fa-calendar-days"></i></button>
+              </div>
+            </div>
+            <div class="md:col-span-2">
+              <label class="block text-sm font-semibold text-slate-800 mb-1">เรื่อง *</label>
+              <input type="text" id="bookSubject" required class="w-full px-3 py-2 rounded-xl border border-sky-300 outline-none">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-800 mb-1">ชื่อหน่วยงานที่ส่ง *</label>
+              <input type="text" id="bookAgency" required class="w-full px-3 py-2 rounded-xl border border-sky-300 outline-none">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-800 mb-1">เรียน</label>
+              <input type="text" id="bookRecipient" class="w-full px-3 py-2 rounded-xl border border-orange-300 outline-none">
+            </div>
+
+            <div class="md:col-span-2 rounded-2xl border border-orange-300 bg-orange-50/70 p-4 space-y-3">
+              <label class="flex items-center gap-2 cursor-pointer font-semibold text-orange-950 text-sm">
+                <input type="checkbox" id="bookHasMeeting" onchange="toggleBookMeetingFields()" class="w-4 h-4 accent-orange-600">
+                <span>มีประชุม / นัดหมายในหนังสือฉบับนี้</span>
+              </label>
+              <div id="bookMeetingFields" class="hidden-el grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+                <div class="md:col-span-2 flex flex-wrap items-center gap-4">
+                  <span class="text-xs font-semibold text-slate-800">จำนวนวันประชุม:</span>
+                  <label class="inline-flex items-center gap-1.5 text-xs font-medium cursor-pointer">
+                    <input type="radio" name="bookMeetingDayType" value="single" checked onchange="toggleBookMeetingEndDate()" class="accent-orange-600">
+                    <span>วันเดียว</span>
+                  </label>
+                  <label class="inline-flex items-center gap-1.5 text-xs font-medium cursor-pointer">
+                    <input type="radio" name="bookMeetingDayType" value="multi" onchange="toggleBookMeetingEndDate()" class="accent-orange-600">
+                    <span>หลายวัน (ตั้งแต่วันที่ – ถึงวันที่)</span>
+                  </label>
+                </div>
+                <div>
+                  <label id="bookMeetingDateLabel" class="block text-xs font-semibold text-slate-800 mb-1">วันที่ประชุม</label>
+                  <div class="flex items-center gap-1.5">
+                    <input type="text" id="bookMeetingDate" placeholder="28-12-2569" class="w-full px-3 py-2 rounded-xl border border-orange-300 bg-white text-sm">
+                    <button type="button" onclick="openThaiCalendar('bookMeetingDate')" class="px-3 py-2 rounded-xl border border-orange-300 bg-orange-100 text-orange-900"><i class="fa-regular fa-calendar-days"></i></button>
+                  </div>
+                </div>
+                <div id="bookMeetingEndDateWrap" class="hidden-el">
+                  <label class="block text-xs font-semibold text-slate-800 mb-1">ถึงวันที่</label>
+                  <div class="flex items-center gap-1.5">
+                    <input type="text" id="bookMeetingEndDate" placeholder="29-12-2569" class="w-full px-3 py-2 rounded-xl border border-orange-300 bg-white text-sm">
+                    <button type="button" onclick="openThaiCalendar('bookMeetingEndDate')" class="px-3 py-2 rounded-xl border border-orange-300 bg-orange-100 text-orange-900"><i class="fa-regular fa-calendar-days"></i></button>
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-800 mb-1">ช่วงเวลา</label>
+                  <select id="bookMeetingTime" onchange="toggleCustomTime('bookMeetingTime', 'bookCustomTime')" class="w-full px-3 py-2 rounded-xl border border-orange-300 bg-white text-sm">
+                    <option value="">-- เลือกช่วงเวลา --</option>
+                    <option value="08.30 - 12.00 น.">08.30 - 12.00 น.</option>
+                    <option value="08.30 - 16.30 น.">08.30 - 16.30 น.</option>
+                    <option value="09.00 - 12.00 น.">09.00 - 12.00 น.</option>
+                    <option value="13.00 - 16.30 น.">13.00 - 16.30 น.</option>
+                    <option value="CUSTOM">กำหนดช่วงเวลาเอง...</option>
+                  </select>
+                  <input type="text" id="bookCustomTime" class="hidden-el mt-2 w-full px-3 py-2 rounded-xl border border-orange-300 bg-white text-sm">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-800 mb-1">รูปแบบ</label>
+                  <select id="bookMeetingMode" class="w-full px-3 py-2 rounded-xl border border-orange-300 bg-white text-sm">
+                    <option value="Onsite">Onsite</option>
+                    <option value="Online">Online</option>
+                    <option value="-">-</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-800 mb-1">ณ</label>
+                  <input type="text" id="bookMeetingLocation" class="w-full px-3 py-2 rounded-xl border border-orange-300 bg-white text-sm">
+                </div>
+              </div>
+            </div>
+
+            <div class="md:col-span-2">
+              <label class="block text-sm font-semibold text-slate-800 mb-2">มอบหมายผู้รับผิดชอบ *</label>
+              <div id="assigneeCheckboxes" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <div id="bookResendWrap" class="md:col-span-2 hidden-el">
+              <label class="inline-flex items-center gap-2 text-sm text-sky-950 cursor-pointer font-semibold">
+                <input type="checkbox" id="bookResendLine" class="w-4 h-4 accent-sky-600">
+                <span>ส่งแจ้งเตือน LINE ซ้ำหลังแก้ไขหนังสือเล่มนี้ (ค่าเริ่มต้น: ไม่ส่งซ้ำ)</span>
+              </label>
+            </div>
+
+            <div class="md:col-span-2 flex justify-end">
+              <button type="submit" id="btnSaveBook" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-sky-700 text-white font-semibold shadow-md btn-3d">
+                <i class="fa-solid fa-paper-plane mr-2"></i>บันทึกและแจ้งเตือน LINE
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section id="sec-meeting" class="full-admin-only-el hidden-el space-y-6">
+        <div class="glass rounded-2xl shadow-lg border border-orange-200 p-6 max-w-5xl mx-auto">
+          <div class="flex items-center justify-between mb-4">
+            <h2 id="meetingFormTitle" class="text-lg font-bold text-orange-700"><i class="fa-solid fa-calendar-check mr-2"></i>แจ้งเตือนประชุม / นัดหมาย</h2>
+            <button type="button" onclick="resetMeetingForm()" class="text-xs px-3 py-1.5 rounded-lg bg-slate-100 font-semibold text-slate-800">ล้างฟอร์ม / สร้างใหม่</button>
+          </div>
+          <form onsubmit="handleSendMeeting(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <input type="hidden" id="mtId">
+            <div class="md:col-span-2"><label class="block text-sm font-semibold mb-1">หัวข้อการประชุม *</label><input type="text" id="mtTitle" required class="w-full px-3 py-2 rounded-xl border border-orange-300 outline-none"></div>
+
+            <div class="md:col-span-2 flex flex-wrap items-center gap-4">
+              <span class="text-xs font-semibold text-slate-800">จำนวนวันประชุม:</span>
+              <label class="inline-flex items-center gap-1.5 text-xs font-medium cursor-pointer">
+                <input type="radio" name="mtDayType" value="single" checked onchange="toggleMtEndDate()" class="accent-orange-600">
+                <span>วันเดียว</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 text-xs font-medium cursor-pointer">
+                <input type="radio" name="mtDayType" value="multi" onchange="toggleMtEndDate()" class="accent-orange-600">
+                <span>หลายวัน (ตั้งแต่วันที่ – ถึงวันที่)</span>
+              </label>
+            </div>
+
+            <div>
+              <label id="mtDateLabel" class="block text-sm font-semibold mb-1">วันที่ประชุม *</label>
+              <div class="flex items-center gap-1.5">
+                <input type="text" id="mtDate" required class="w-full px-3 py-2 rounded-xl border border-orange-300 bg-white outline-none">
+                <button type="button" onclick="openThaiCalendar('mtDate')" class="px-3 py-2 rounded-xl border border-orange-300 bg-orange-50 text-orange-800"><i class="fa-regular fa-calendar-days"></i></button>
+              </div>
+            </div>
+            <div id="mtEndDateWrap" class="hidden-el">
+              <label class="block text-sm font-semibold mb-1">ถึงวันที่</label>
+              <div class="flex items-center gap-1.5">
+                <input type="text" id="mtEndDate" class="w-full px-3 py-2 rounded-xl border border-orange-300 bg-white outline-none">
+                <button type="button" onclick="openThaiCalendar('mtEndDate')" class="px-3 py-2 rounded-xl border border-orange-300 bg-orange-50 text-orange-800"><i class="fa-regular fa-calendar-days"></i></button>
+              </div>
+            </div>
+
+            <div><label class="block text-sm font-semibold mb-1">ช่วงเวลา *</label><select id="mtTime" required onchange="toggleCustomTime('mtTime', 'mtCustomTime')" class="w-full px-3 py-2 rounded-xl border border-orange-300 bg-white outline-none"><option value="">-- เลือกช่วงเวลา --</option><option value="08.30 - 12.00 น.">08.30 - 12.00 น.</option><option value="08.30 - 16.30 น.">08.30 - 16.30 น.</option><option value="09.00 - 12.00 น.">09.00 - 12.00 น.</option><option value="13.00 - 16.30 น.">13.00 - 16.30 น.</option><option value="CUSTOM">กำหนดช่วงเวลาเอง...</option></select><input type="text" id="mtCustomTime" class="hidden-el mt-2 w-full px-3 py-2 rounded-xl border border-orange-300 bg-white outline-none"></div>
+            <div><label class="block text-sm font-semibold mb-1">รูปแบบ *</label><select id="mtMode" required class="w-full px-3 py-2 rounded-xl border border-orange-300 bg-white outline-none"><option value="Onsite">Onsite</option><option value="Online">Online</option><option value="-">-</option></select></div>
+            <div class="md:col-span-2"><label class="block text-sm font-semibold mb-1">ณ *</label><input type="text" id="mtLocation" required class="w-full px-3 py-2 rounded-xl border border-orange-300 outline-none"></div>
+            <div class="md:col-span-2"><label class="block text-sm font-semibold mb-1">รายละเอียด</label><textarea id="mtDetails" rows="2" class="w-full px-3 py-2 rounded-xl border border-orange-300 outline-none"></textarea></div>
+            <div class="md:col-span-2"><label class="block text-sm font-semibold mb-2">ผู้รับแจ้งเตือน</label><div id="meetingCheckboxes" class="flex flex-wrap gap-2"></div></div>
+            <div id="mtResendWrap" class="md:col-span-2 hidden-el"><label class="inline-flex items-center gap-2 text-sm text-orange-950 cursor-pointer font-semibold"><input type="checkbox" id="mtResendLine" class="w-4 h-4 accent-orange-600"><span>ส่งแจ้งเตือน LINE ซ้ำหลังแก้ไขรายการนี้</span></label></div>
+            <div class="md:col-span-2 flex justify-end"><button type="submit" id="btnSubmitMeeting" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-orange-600 to-rose-600 text-white font-semibold shadow-md btn-3d"><i class="fa-brands fa-line mr-2"></i>ส่งแจ้งเตือน LINE ส่วนตัว & กลุ่ม</button></div>
+          </form>
+        </div>
+        <div class="glass rounded-2xl shadow-md p-6 max-w-5xl mx-auto border border-orange-200">
+          <h3 class="font-bold text-slate-900 mb-3">ประวัติการแจ้งเตือนประชุม & ผลรวมรับทราบ</h3>
+          <div id="meetingHistory" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <section id="sec-users" class="full-admin-only-el hidden-el space-y-6">
+        <div class="glass rounded-2xl shadow-lg border border-emerald-200 p-6 max-w-5xl mx-auto">
+          <h2 class="text-lg font-bold text-emerald-800 mb-3">ตั้งค่า LINE Group ID</h2>
+          <form onsubmit="handleSaveGroupId(event)" class="flex flex-wrap gap-3">
+            <input type="text" id="lineGroupIdInput" placeholder="Cxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" class="flex-1 min-w-[240px] px-3 py-2 rounded-xl border border-emerald-300 text-sm outline-none">
+            <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 text-white font-semibold text-sm btn-3d">บันทึก LINE Group ID</button>
+          </form>
+        </div>
+        <div class="glass rounded-2xl shadow-lg border border-sky-200 p-6 max-w-5xl mx-auto">
+          <h2 class="text-lg font-bold text-sky-800 mb-4">เพิ่ม / แก้ไข / ลบ รายชื่อ & LINE User ID</h2>
+          <form onsubmit="handleSaveUser(event)" class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-6">
+            <input type="text" id="uUsername" required placeholder="รหัสอ้างอิง เช่น staff4" class="px-3 py-2 rounded-xl border border-sky-300 text-sm">
+            <input type="text" id="uShortName" required placeholder="ชื่อต้น เช่น นุช" class="px-3 py-2 rounded-xl border border-sky-300 text-sm">
+            <input type="text" id="uFullName" required placeholder="ชื่อ-นามสกุล (ไม่ต้องใส่คำนำหน้า)" class="px-3 py-2 rounded-xl border border-sky-300 text-sm">
+            <input type="text" id="uPosition" required placeholder="ตำแหน่ง" class="px-3 py-2 rounded-xl border border-sky-300 text-sm">
+            <input type="text" id="uLineId" placeholder="LINE User ID (U...)" class="md:col-span-2 px-3 py-2 rounded-xl border border-sky-300 text-sm">
+            <button type="submit" class="md:col-span-3 px-4 py-2 rounded-xl bg-sky-700 text-white font-semibold text-sm btn-3d">บันทึกรายชื่อ</button>
+          </form>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-sky-100 text-sky-950">
+                <tr><th class="px-3 py-2">ชื่อ-นามสกุล / ตำแหน่ง</th><th class="px-3 py-2">ชื่อต้น</th><th class="px-3 py-2">LINE User ID</th><th class="px-3 py-2 text-center">จัดการ</th></tr>
+              </thead>
+              <tbody id="usersTableBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ปฏิทิน พ.ศ. -->
+  <div id="thaiCalendarModal" class="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4 hidden-el">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-xs w-full p-4 space-y-3">
+      <div class="flex items-center justify-between border-b pb-2"><span class="font-bold text-sm text-sky-800">เลือกวันที่ (วว-ดด-พ.ศ.)</span><button type="button" onclick="closeThaiCalendar()"><i class="fa-solid fa-xmark"></i></button></div>
+      <div class="flex items-center justify-between"><button type="button" onclick="changeCalMonth(-1)" class="px-2.5 py-1 rounded bg-slate-100 text-xs"><i class="fa-solid fa-chevron-left"></i></button><div id="calMonthYearLabel" class="font-semibold text-sm"></div><button type="button" onclick="changeCalMonth(1)" class="px-2.5 py-1 rounded bg-slate-100 text-xs"><i class="fa-solid fa-chevron-right"></i></button></div>
+      <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-semibold text-slate-600"><div>อา</div><div>จ</div><div>อ</div><div>พ</div><div>พฤ</div><div>ศ</div><div>ส</div></div>
+      <div id="calDaysGrid" class="grid grid-cols-7 gap-1 text-center text-xs"></div>
+      <div class="flex justify-between"><button type="button" onclick="selectTodayInCal()" class="text-xs px-2.5 py-1 rounded bg-emerald-100 text-emerald-900 font-semibold">วันนี้</button><button type="button" onclick="closeThaiCalendar()" class="text-xs px-2.5 py-1 rounded bg-slate-100 font-medium">ปิด</button></div>
+    </div>
+  </div>
+
+  <!-- Modal Admin -->
+  <div id="adminModal" class="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4 hidden-el">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 space-y-4">
+      <div class="flex items-center justify-between"><h3 class="font-bold text-slate-900"><i class="fa-solid fa-shield-halved text-sky-700 mr-2"></i>เข้าสู่โหมด Admin</h3><button onclick="closeAdminModal()"><i class="fa-solid fa-xmark text-lg"></i></button></div>
+      <form onsubmit="handleAdminLogin(event)" class="space-y-3">
+        <input type="text" id="adminUserInput" required placeholder="Username (admin หรือ yoh)" class="w-full px-3 py-2 rounded-xl border text-sm">
+        <input type="password" id="adminPassInput" required placeholder="Password" class="w-full px-3 py-2 rounded-xl border text-sm">
+        <p id="adminModalError" class="text-xs text-rose-700 font-medium hidden-el"></p>
+        <button type="submit" id="btnAdminSubmit" class="w-full py-2 rounded-xl bg-gradient-to-r from-sky-700 to-emerald-600 text-white font-semibold text-sm btn-3d">ยืนยันสิทธิ์ Admin</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-5 right-5 z-50 px-5 py-3 rounded-xl shadow-xl text-white text-sm font-medium hidden-el"></div>
+
+  <script>
+    let authState = { loggedIn: false, username: '', password: '', role: '', displayLabel: '' };
+    let pendingTab = null;
+    let currentTab = 'dashboard';
+    let appData = { users: [], books: [], meetings: [], lineGroupId: '' };
+    let calTargetInputId = null;
+    let calViewYearAD = new Date().getFullYear();
+    let calViewMonth = new Date().getMonth();
+    let eventCalYearAD = new Date().getFullYear();
+    let eventCalMonth = new Date().getMonth();
+    let selectedEventDateISO = '';
+    let toastTimer = null;
+
+    const THAI_MONTH_NAMES = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+    const INVALID_ACK_LABELS_UI = new Set(['ผู้รับ','ผู้รับทราบ','รับทราบ','ack','ok','ผู้ใช้งาน line','line user','unknown']);
+
+    const OFFICIAL_HOLIDAYS_BY_MD = {
+      '01-01': 'วันขึ้นปีใหม่',
+      '04-06': 'วันพระบาทสมเด็จพระพุทธยอดฟ้าจุฬาโลกมหาราช และวันที่ระลึกมหาจักรีบรมราชวงศ์',
+      '04-13': 'วันสงกรานต์', '04-14': 'วันสงกรานต์', '04-15': 'วันสงกรานต์',
+      '05-01': 'วันแรงงานแห่งชาติ', '05-04': 'วันฉัตรมงคล',
+      '06-03': 'วันเฉลิมพระชนมพรรษาสมเด็จพระนางเจ้าฯ พระบรมราชินี',
+      '07-28': 'วันเฉลิมพระชนมพรรษาพระบาทสมเด็จพระเจ้าอยู่หัว',
+      '08-12': 'วันเฉลิมพระชนมพรรษาสมเด็จพระนางเจ้าสิริกิติ์ พระบรมราชินีนาถ พระบรมราชชนนีพันปีหลวง',
+      '10-13': 'วันนวมินทรมหาราช', '10-23': 'วันปิยมหาราช',
+      '12-05': 'วันคล้ายวันพระบรมราชสมภพพระบาทสมเด็จพระบรมชนกาธิเบศร มหาภูมิพลอดุลยเดชมหาราช บรมนาถบพิตร',
+      '12-10': 'วันรัฐธรรมนูญ', '12-31': 'วันสิ้นปี'
+    };
+
+    const MOVABLE_OFFICIAL_HOLIDAYS = {
+      '2026-03-03': 'วันมาฆบูชา', '2026-05-31': 'วันวิสาขบูชา', '2026-06-01': 'วันหยุดชดเชยวันวิสาขบูชา',
+      '2026-07-29': 'วันอาสาฬหบูชา', '2026-07-30': 'วันเข้าพรรษา', '2026-12-07': 'วันหยุดชดเชยวันพ่อแห่งชาติ',
+      '2027-02-22': 'วันมาฆบูชา', '2027-05-20': 'วันวิสาขบูชา', '2027-07-18': 'วันอาสาฬหบูชา', '2027-07-19': 'วันเข้าพรรษา'
+    };
+
+    function getOfficialHolidaysForISO(iso) {
+      const list = [];
+      if (MOVABLE_OFFICIAL_HOLIDAYS[iso]) list.push({ title: MOVABLE_OFFICIAL_HOLIDAYS[iso], kind: 'movable' });
+      const md = String(iso || '').slice(5);
+      if (OFFICIAL_HOLIDAYS_BY_MD[md]) list.push({ title: OFFICIAL_HOLIDAYS_BY_MD[md], kind: 'fixed' });
+      return list;
+    }
+
+    function escapeHtml(val) {
+      return String(val ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+    }
+
+    function linkifyText(rawText) {
+      const text = String(rawText || '');
+      const urlRegex = /(https?:\/\/[^\s<>"']+)/gi;
+      let out = '', lastIndex = 0, match;
+      while ((match = urlRegex.exec(text)) !== null) {
+        out += escapeHtml(text.slice(lastIndex, match.index));
+        const url = match[1].replace(/[.,;!?)]+$/, '');
+        const trailing = match[1].slice(url.length);
+        out += `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline font-semibold break-all hover:text-sky-900">${escapeHtml(url)}</a>${escapeHtml(trailing)}`;
+        lastIndex = match.index + match[0].length;
+      }
+      out += escapeHtml(text.slice(lastIndex));
+      return out;
+    }
+
+    function stripThaiPrefixUI(nameStr) {
+      return String(nameStr || '')
+        .trim()
+        .replace(/^(ว่าที่\s*ร\.?ต\.?|พ\.ต\.อ\.|พ\.ต\.ท\.|พ\.ต\.ต\.|ร\.ต\.อ\.|ร\.ต\.ท\.|ร\.ต\.ต\.|น\.ส\.|นางสาว|นาย|นาง|ดร\.)\s*/i, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function formatDisplayPersonName(nameStr) {
+      const clean = stripThaiPrefixUI(String(nameStr || '').replace(/\(ผอ\.รพ\.สต\.\)/gi, ''));
+      if (!clean) return '';
+      if (clean.includes('แซงซีเยาะ') && clean.includes('วาโซะ')) return 'แซงซีเยาะ วาโซะ';
+      return clean;
+    }
+
+    function isFullAdmin() {
+      return authState.loggedIn && String(authState.username || '').trim().toLowerCase() === 'admin' && authState.role === 'admin';
+    }
+    function isBookAdmin() {
+      return authState.loggedIn && (isFullAdmin() || authState.role === 'book_admin');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      applyRoleVisibility();
+      setDefaultDate();
+      selectedEventDateISO = getTodayISO();
+      renderEventCalendar();
+      loadData();
+    });
+
+    function getAdminAuthParams() { return { username: authState.username || '', password: authState.password || '' }; }
+    function handleAdminAuthError(err, fallbackTab = null) {
+      const msg = (err && err.message) ? err.message : String(err || 'สิทธิ์ไม่ถูกต้อง');
+      showToast(msg, 'bg-rose-600');
+      if (msg.includes('admin / sum') || msg.includes('AdminYoh')) return;
+      if (msg.includes('สิทธิ์') || msg.includes('รหัส')) {
+        exitAdminMode(true);
+        openAdminModal(fallbackTab);
+      }
+    }
+    function getTodayISO() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    }
+    function jumpEventCalToday() {
+      const now = new Date();
+      eventCalYearAD = now.getFullYear(); eventCalMonth = now.getMonth();
+      selectedEventDateISO = getTodayISO(); renderEventCalendar();
+    }
+    function setAdminControlsEditable(editable) {
+      document.querySelectorAll('.admin-only-el').forEach(sec => {
+        sec.querySelectorAll('input, select, textarea, button').forEach(el => { el.disabled = !editable; });
+      });
+      const fullEdit = isFullAdmin();
+      document.querySelectorAll('.full-admin-only-el').forEach(sec => {
+        sec.querySelectorAll('input, select, textarea, button').forEach(el => { el.disabled = !fullEdit; });
+      });
+    }
+    function applyRoleVisibility() {
+      const canBook = isBookAdmin();
+      const canFull = isFullAdmin();
+      document.body.dataset.role = canFull ? 'admin' : (canBook ? 'book_admin' : 'guest');
+
+      if (!canBook && ['addBook','meeting','users'].includes(currentTab)) currentTab = 'dashboard';
+      if (!canFull && ['meeting','users'].includes(currentTab)) currentTab = 'dashboard';
+
+      ['dashboard','calendar','addBook','meeting','users'].forEach(t => {
+        const sec = document.getElementById('sec-' + t);
+        if (!sec) return;
+        const allowed = (t === 'dashboard' || t === 'calendar') || (t === 'addBook' && canBook) || ((t === 'meeting' || t === 'users') && canFull);
+        sec.classList.toggle('hidden-el', t !== currentTab || !allowed);
+      });
+
+      document.querySelectorAll('#btnExitAdmin').forEach(el => el.classList.toggle('hidden-el', !canBook));
+      setAdminControlsEditable(canBook);
+      document.getElementById('adminBadge').classList.toggle('hidden-el', !canBook);
+      document.getElementById('adminBadgeText').textContent = canFull ? 'AdminSum' : (canBook ? 'AdminYoh' : 'โหมด Admin');
+      document.getElementById('btnOpenAdminModal').classList.toggle('hidden-el', canBook);
+      const lockBadge = document.getElementById('calendarLockBadge');
+      if (lockBadge) {
+        lockBadge.innerHTML = canFull ? '<i class="fa-solid fa-shield-check mr-1"></i>AdminSum' : (canBook ? '<i class="fa-solid fa-user-check mr-1"></i>AdminYoh (หนังสือรับ)' : '<i class="fa-solid fa-lock mr-1"></i>โหมดอ่านอย่างเดียว');
+      }
+      updateTabButtons();
+    }
+    function showToast(msg, color = 'bg-emerald-600') {
+      const t = document.getElementById('toast');
+      t.className = `fixed bottom-5 right-5 z-50 px-5 py-3 rounded-xl shadow-xl text-white text-sm font-medium ${color}`;
+      t.textContent = msg;
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('hidden-el'), 3500);
+    }
+    function openAdminModal(targetTab = null) {
+      pendingTab = targetTab;
+      document.getElementById('adminPassInput').value = '';
+      document.getElementById('adminModalError').classList.add('hidden-el');
+      document.getElementById('adminModal').classList.remove('hidden-el');
+    }
+    function closeAdminModal() { pendingTab = null; document.getElementById('adminModal').classList.add('hidden-el'); }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const u = document.getElementById('adminUserInput').value.trim();
+      const p = document.getElementById('adminPassInput').value.trim();
+      const btn = document.getElementById('btnAdminSubmit');
+      btn.disabled = true;
+      google.script.run
+        .withSuccessHandler(res => {
+          btn.disabled = false;
+          if (res && res.success) {
+            const uNorm = String(res.username || u).trim().toLowerCase();
+            const roleNorm = (uNorm === 'admin' && res.role === 'admin') ? 'admin' : 'book_admin';
+            authState = {
+              loggedIn: true,
+              username: u,
+              password: p,
+              role: roleNorm,
+              displayLabel: roleNorm === 'admin' ? 'AdminSum' : 'AdminYoh'
+            };
+            if (pendingTab === 'addBook') currentTab = 'addBook';
+            else if ((pendingTab === 'meeting' || pendingTab === 'users') && isFullAdmin()) currentTab = pendingTab;
+            else currentTab = 'dashboard';
+            closeAdminModal(); applyRoleVisibility();
+            renderBooksTable(); renderEventCalendar(); renderMeetingHistory(); renderUsersTable();
+            showToast(`เข้าสู่ระบบ ${authState.displayLabel} เรียบร้อยแล้วครับ`);
+          } else {
+            const err = document.getElementById('adminModalError');
+            err.textContent = (res && res.message) || 'ยืนยันสิทธิ์ไม่สำเร็จครับ';
+            err.classList.remove('hidden-el');
+          }
+        })
+        .withFailureHandler(error => { btn.disabled = false; showToast(error.message || error, 'bg-rose-600'); })
+        .verifyAdmin(u, p);
+    }
+
+    function exitAdminMode(silent = false) {
+      authState = { loggedIn: false, username: '', password: '', role: '', displayLabel: '' };
+      currentTab = 'dashboard';
+      resetMeetingForm(); applyRoleVisibility(); renderBooksTable(); renderEventCalendar();
+      if (!silent) showToast('ออกจากโหมด Admin แล้วครับ', 'bg-slate-700');
+    }
+
+    function requireAdminTab(tabName) { if (!isBookAdmin()) return openAdminModal(tabName); switchTab(tabName); }
+    function requireFullAdminTab(tabName) {
+      if (!authState.loggedIn) return openAdminModal(tabName);
+      if (!isFullAdmin()) return showToast('สิทธิ์เข้าถึงทั้งหมดเฉพาะ admin / sum เท่านั้นครับ', 'bg-rose-600');
+      switchTab(tabName);
+    }
+    function updateTabButtons() {
+      const canBook = isBookAdmin();
+      const canFull = isFullAdmin();
+      const bAdd = document.getElementById('tab-addBook');
+      const bMt = document.getElementById('tab-meeting');
+      const bUsr = document.getElementById('tab-users');
+      if (bAdd) { bAdd.classList.toggle('hidden-el', !canBook); bAdd.style.display = canBook ? '' : 'none'; }
+      if (bMt) { bMt.classList.toggle('hidden-el', !canFull); bMt.style.display = canFull ? '' : 'none'; }
+      if (bUsr) { bUsr.classList.toggle('hidden-el', !canFull); bUsr.style.display = canFull ? '' : 'none'; }
+
+      ['dashboard','calendar','addBook','meeting','users'].forEach(t => {
+        const btn = document.getElementById('tab-' + t);
+        if (!btn) return;
+        const base = btn.className.replace(/bg-white text-sky-800 shadow-sm|bg-white\/20 text-white hover:bg-white\/30/g, '').trim();
+        btn.className = base + ' ' + (t === currentTab ? 'bg-white text-sky-800 shadow-sm' : 'bg-white/20 text-white hover:bg-white/30');
+      });
+    }
+    function switchTab(tab) {
+      if (tab === 'addBook' && !isBookAdmin()) return openAdminModal('addBook');
+      if ((tab === 'meeting' || tab === 'users') && !isFullAdmin()) {
+        if (!authState.loggedIn) return openAdminModal(tab);
+        return showToast('สิทธิ์เข้าถึงทั้งหมดเฉพาะ admin / sum เท่านั้นครับ', 'bg-rose-600');
+      }
+      currentTab = tab; applyRoleVisibility();
+      if (tab === 'calendar') renderEventCalendar();
+    }
+
+    function isInvalidAckLabelUI(nameStr) {
+      const s = String(nameStr || '').trim().toLowerCase();
+      return !s || /^u[0-9a-f]{32}$/i.test(s) || INVALID_ACK_LABELS_UI.has(s);
+    }
+    function normalizeNameKey(nameStr) {
+      return stripThaiPrefixUI(String(nameStr || '').replace(/\(.*?\)/g, '')).split(/\s+/)[0].toLowerCase();
+    }
+    function parsePeopleFallback(val) {
+      if (Array.isArray(val)) return val.map(x => String(x || '').trim()).filter(Boolean);
+      if (!val) return [];
+      const raw = String(val).trim();
+      if (!raw || raw === '-') return [];
+      try { const parsed = JSON.parse(raw); if (Array.isArray(parsed)) return parsed.map(x => String(x || '').trim()).filter(Boolean); } catch (e) {}
+      return raw.split(/[,،;]+/).map(s => s.trim()).filter(Boolean);
+    }
+    function matchesPersonFilter(peopleArr, filterVal) {
+      if (!filterVal || filterVal === 'ALL') return true;
+      const targetKey = normalizeNameKey(filterVal);
+      return (peopleArr || []).some(p => String(p || '').trim() === filterVal || (targetKey && normalizeNameKey(p) === targetKey));
+    }
+
+    function getDashboardPeople() {
+      const map = new Map();
+      (appData.users || []).forEach(u => {
+        const uname = String(u.username || '').trim().toLowerCase();
+        if (['admin', 'yoh'].includes(uname)) return;
+        const raw = stripThaiPrefixUI(u.fullName) || String(u.shortName || '').trim();
+        if (!raw) return;
+        const key = normalizeNameKey(raw);
+        if (key && !map.has(key)) map.set(key, raw);
+      });
+      (appData.books || []).forEach(b => {
+        (b.assignees || []).forEach(name => {
+          const raw = stripThaiPrefixUI(name);
+          if (!raw) return;
+          const key = normalizeNameKey(raw);
+          if (key && !map.has(key)) map.set(key, raw);
+        });
+      });
+      return Array.from(map.values());
+    }
+
+    function normalizeYearBE(y) { let yr = parseInt(y, 10); while (yr > 2600) yr -= 543; return yr; }
+    function toISOInputDate(dateStr) {
+      if (!dateStr) return '';
+      const s = String(dateStr).trim();
+      let m = s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})(?:\s.*)?$/);
+      if (m) { let y = normalizeYearBE(m[3]); if (y >= 2400) y -= 543; return `${y}-${String(m[2]).padStart(2,'0')}-${String(m[1]).padStart(2,'0')}`; }
+      m = s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})(?:[T\s].*)?$/);
+      if (m) { let y = normalizeYearBE(m[1]); if (y >= 2400) y -= 543; return `${y}-${String(m[2]).padStart(2,'0')}-${String(m[3]).padStart(2,'0')}`; }
+      return '';
+    }
+    function toThaiBEDate(dateStr) {
+      if (!dateStr) return '-';
+      const iso = toISOInputDate(dateStr);
+      if (iso) { const p = iso.split('-'); return `${p[2]}-${p[1]}-${normalizeYearBE(parseInt(p[0],10)+543)}`; }
+      return String(dateStr);
+    }
+    function formatDateRangeBE(startStr, endStr) {
+      const s = startStr ? toThaiBEDate(startStr) : '';
+      const e = endStr ? toThaiBEDate(endStr) : '';
+      if (!s || s === '-') return '-';
+      if (e && e !== '-' && e !== s) return `${s} ถึง ${e}`;
+      return s;
+    }
+
+    function openThaiCalendar(inputId) {
+      if (!isBookAdmin()) return openAdminModal();
+      calTargetInputId = inputId;
+      const iso = toISOInputDate(document.getElementById(inputId).value.trim());
+      if (iso) { const p = iso.split('-'); calViewYearAD = Number(p[0]); calViewMonth = Number(p[1]) - 1; }
+      else { const n = new Date(); calViewYearAD = n.getFullYear(); calViewMonth = n.getMonth(); }
+      renderThaiCalendar(); document.getElementById('thaiCalendarModal').classList.remove('hidden-el');
+    }
+    function closeThaiCalendar() { calTargetInputId = null; document.getElementById('thaiCalendarModal').classList.add('hidden-el'); }
+    function changeCalMonth(d) { calViewMonth += d; if (calViewMonth < 0) { calViewMonth = 11; calViewYearAD--; } else if (calViewMonth > 11) { calViewMonth = 0; calViewYearAD++; } renderThaiCalendar(); }
+    function renderThaiCalendar() {
+      const yBE = normalizeYearBE(calViewYearAD + 543);
+      document.getElementById('calMonthYearLabel').textContent = `${THAI_MONTH_NAMES[calViewMonth]} พ.ศ. ${yBE}`;
+      const first = new Date(calViewYearAD, calViewMonth, 1).getDay();
+      const days = new Date(calViewYearAD, calViewMonth + 1, 0).getDate();
+      let html = '<div></div>'.repeat(first);
+      for (let d = 1; d <= days; d++) {
+        const str = `${String(d).padStart(2,'0')}-${String(calViewMonth+1).padStart(2,'0')}-${yBE}`;
+        html += `<button type="button" onclick="pickThaiDate('${str}')" class="py-1.5 rounded hover:bg-sky-100 text-slate-800 font-medium">${d}</button>`;
+      }
+      document.getElementById('calDaysGrid').innerHTML = html;
+    }
+    function pickThaiDate(str) { if (calTargetInputId) document.getElementById(calTargetInputId).value = str; closeThaiCalendar(); }
+    function selectTodayInCal() { const n = new Date(); pickThaiDate(`${String(n.getDate()).padStart(2,'0')}-${String(n.getMonth()+1).padStart(2,'0')}-${normalizeYearBE(n.getFullYear()+543)}`); }
+    function setDefaultDate() { const n = new Date(); const t = toThaiBEDate(`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`); document.getElementById('bookReceiveDate').value = t; document.getElementById('mtDate').value = t; }
+    function getNextReceiveNo() {
+      let maxNum = 0;
+      (appData.books || []).forEach(b => { const m = String(b.receiveNo || '').trim().match(/(\d+)/); if (m && Number(m[1]) > maxNum) maxNum = Number(m[1]); });
+      return maxNum > 0 ? String(maxNum + 1) : '';
+    }
+
+    function toggleBookMeetingFields() { document.getElementById('bookMeetingFields').classList.toggle('hidden-el', !document.getElementById('bookHasMeeting').checked); }
+    function toggleBookMeetingEndDate() {
+      const isMulti = document.querySelector('input[name="bookMeetingDayType"]:checked')?.value === 'multi';
+      document.getElementById('bookMeetingEndDateWrap').classList.toggle('hidden-el', !isMulti);
+      document.getElementById('bookMeetingDateLabel').textContent = isMulti ? 'ตั้งแต่วันที่' : 'วันที่ประชุม';
+      if (!isMulti) document.getElementById('bookMeetingEndDate').value = '';
+    }
+    function toggleMtEndDate() {
+      const isMulti = document.querySelector('input[name="mtDayType"]:checked')?.value === 'multi';
+      document.getElementById('mtEndDateWrap').classList.toggle('hidden-el', !isMulti);
+      document.getElementById('mtDateLabel').textContent = isMulti ? 'ตั้งแต่วันที่ *' : 'วันที่ประชุม *';
+      if (!isMulti) document.getElementById('mtEndDate').value = '';
+    }
+    function toggleCustomTime(selId, inpId) { const isCustom = document.getElementById(selId).value === 'CUSTOM'; const el = document.getElementById(inpId); el.classList.toggle('hidden-el', !isCustom); if (isCustom && isBookAdmin()) el.focus(); }
+    function getResolvedTime(selId, inpId) { const v = document.getElementById(selId).value; return v === 'CUSTOM' ? document.getElementById(inpId).value.trim() : v; }
+    function setTimeSelectValue(selId, inpId, val) {
+      const sel = document.getElementById(selId); const inp = document.getElementById(inpId);
+      if (!val) { sel.value = ''; inp.value = ''; inp.classList.add('hidden-el'); return; }
+      const ok = Array.from(sel.options).some(o => o.value === val);
+      if (ok) { sel.value = val; inp.value = ''; inp.classList.add('hidden-el'); } else { sel.value = 'CUSTOM'; inp.value = val; inp.classList.remove('hidden-el'); }
+    }
+
+    function populateFiscalFilter() {
+      const sel = document.getElementById('filterFiscal');
+      const prev = sel.value || 'ALL';
+      const now = new Date();
+      const curFY = String((now.getMonth() >= 9 ? now.getFullYear() + 1 : now.getFullYear()) + 543);
+      const years = new Set([curFY, String(Number(curFY) - 1), String(Number(curFY) - 2)]);
+      (appData.books || []).forEach(b => { if (b.fiscalYear) years.add(String(b.fiscalYear).trim()); });
+      const sorted = Array.from(years).sort((a, b) => Number(b) - Number(a));
+      sel.innerHTML = '<option value="ALL">ทุกปีงบประมาณ</option>' + sorted.map(y => `<option value="${escapeHtml(y)}">ปีงบประมาณ ${escapeHtml(y)}</option>`).join('');
+      sel.value = sorted.includes(prev) ? prev : 'ALL';
+    }
+
+    function loadData() {
+      if (typeof google === 'undefined' || !google.script || !google.script.run) { renderDashboard(); renderEventCalendar(); return; }
+      const prevFilterPerson = document.getElementById('filterPerson').value || 'ALL';
+      const prevCalPerson = document.getElementById('calFilterPerson').value || 'ALL';
+      const checkedAssignees = Array.from(document.querySelectorAll('input[name="assignees"]:checked')).map(c => c.value);
+      const checkedMt = Array.from(document.querySelectorAll('input[name="mtAttendees"]:checked')).map(c => c.value);
+
+      google.script.run
+        .withSuccessHandler(data => {
+          appData = {
+            users: (data && Array.isArray(data.users)) ? data.users : [],
+            books: (data && Array.isArray(data.books)) ? data.books : [],
+            meetings: (data && Array.isArray(data.meetings)) ? data.meetings : [],
+            lineGroupId: (data && data.lineGroupId) ? data.lineGroupId : ''
+          };
+          document.getElementById('lineGroupIdInput').value = appData.lineGroupId;
+          populateFiscalFilter();
+          populatePersonSelectors(prevFilterPerson, prevCalPerson, checkedAssignees, checkedMt);
+          renderDashboard(); renderEventCalendar(); renderUsersTable(); renderMeetingHistory();
+          setAdminControlsEditable(isBookAdmin());
+          const nextNo = getNextReceiveNo();
+          if (nextNo && !document.getElementById('bookId').value) document.getElementById('bookReceiveNo').value = nextNo;
+        })
+        .withFailureHandler(err => showToast('ดึงข้อมูลไม่สำเร็จ: ' + (err.message || err), 'bg-rose-600'))
+        .getAllData();
+    }
+
+    function populatePersonSelectors(prevFilterPerson = 'ALL', prevCalPerson = 'ALL', checkedAssignees = [], checkedMt = []) {
+      const filterP = document.getElementById('filterPerson');
+      const calP = document.getElementById('calFilterPerson');
+      const assignBox = document.getElementById('assigneeCheckboxes');
+      const mtBox = document.getElementById('meetingCheckboxes');
+
+      filterP.innerHTML = '<option value="ALL">ผู้รับผิดชอบ: ทั้งหมด</option>';
+      calP.innerHTML = '<option value="ALL">ผู้เข้าร่วม: ทั้งหมด</option>';
+      assignBox.innerHTML = ''; mtBox.innerHTML = '';
+
+      getDashboardPeople().forEach(labelVal => {
+        const display = formatDisplayPersonName(labelVal);
+        filterP.innerHTML += `<option value="${escapeHtml(labelVal)}">${escapeHtml(display)}</option>`;
+        calP.innerHTML += `<option value="${escapeHtml(labelVal)}">${escapeHtml(display)}</option>`;
+        const aChecked = checkedAssignees.includes(labelVal) ? 'checked' : '';
+        const mChecked = checkedMt.includes(labelVal) ? 'checked' : '';
+        assignBox.innerHTML += `<label class="cursor-pointer px-3 py-1.5 rounded-full border border-sky-300 bg-sky-50 text-sky-950 text-sm font-medium flex items-center gap-1.5"><input type="checkbox" name="assignees" value="${escapeHtml(labelVal)}" ${aChecked}> ${escapeHtml(display)}</label>`;
+        mtBox.innerHTML += `<label class="cursor-pointer px-3 py-1.5 rounded-full border border-orange-300 bg-orange-50 text-orange-950 text-sm font-medium flex items-center gap-1.5"><input type="checkbox" name="mtAttendees" value="${escapeHtml(labelVal)}" ${mChecked}> ${escapeHtml(display)}</label>`;
+      });
+
+      if (Array.from(filterP.options).some(o => o.value === prevFilterPerson)) filterP.value = prevFilterPerson;
+      if (Array.from(calP.options).some(o => o.value === prevCalPerson)) calP.value = prevCalPerson;
+    }
+
+    function getPersonPillClass(name) {
+      const styles = ['pill-orange','pill-sky','pill-emerald','pill-rose','pill-amber','pill-teal'];
+      const firstKey = normalizeNameKey(name);
+      const idx = Math.max(0, getDashboardPeople().findIndex(p => normalizeNameKey(p) === firstKey));
+      return styles[idx % styles.length];
+    }
+
+    function collectAckEntries(item) {
+      const details = Array.isArray(item.ackDetails) ? item.ackDetails : [];
+      const ackMap = new Map();
+      details.forEach(d => {
+        const raw = d.matchedName || d.name || d.displayName;
+        if (isInvalidAckLabelUI(raw)) return;
+        const label = formatDisplayPersonName(raw);
+        const key = normalizeNameKey(label);
+        if (key && !ackMap.has(key)) ackMap.set(key, { name: label, ackedAt: String(d.ackedAt || '').trim() });
+      });
+      (item.ackList || []).forEach(name => {
+        if (isInvalidAckLabelUI(name)) return;
+        const label = formatDisplayPersonName(name);
+        const key = normalizeNameKey(label);
+        if (key && !ackMap.has(key)) ackMap.set(key, { name: label, ackedAt: '' });
+      });
+      return Array.from(ackMap.values());
+    }
+
+    function renderNotifySummaryBadge(item) {
+      const entries = collectAckEntries(item);
+      if (!entries.length) return `<div class="text-xs text-slate-600 font-medium">รอรับทราบ</div>`;
+      return `<div class="space-y-1.5">${entries.map(a =>
+        `<div class="px-2 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-950 leading-tight">
+          <div class="text-[11px] font-bold">✓ ${escapeHtml(a.name)}</div>
+          <div class="text-[10px] text-emerald-700 font-medium">รับทราบแล้ว${a.ackedAt ? ` · ${escapeHtml(a.ackedAt)}` : ''}</div>
+        </div>`
+      ).join('')}</div>`;
+    }
+
+    function renderDashboard() {
+      const fy = document.getElementById('filterFiscal').value;
+      const filteredBooks = appData.books.filter(b => fy === 'ALL' || b.fiscalYear === fy);
+      const colors = ['from-sky-700 to-blue-600','from-emerald-700 to-teal-600','from-orange-600 to-amber-500','from-rose-700 to-orange-600','from-cyan-700 to-sky-600','from-lime-700 to-emerald-600'];
+      let html = `<div class="rounded-2xl p-4 text-white shadow-md bg-gradient-to-br ${colors[0]}"><p class="text-xs text-sky-50 font-medium">${fy === 'ALL' ? 'ทั้งหมด' : 'ปีงบ ' + escapeHtml(fy)}</p><p class="text-3xl font-bold mt-1">${filteredBooks.length}</p><p class="text-xs mt-1 font-medium">เรื่อง</p></div>`;
+      getDashboardPeople().forEach((keyVal, i) => {
+        const cnt = filteredBooks.filter(b => matchesPersonFilter(b.assignees, keyVal)).length;
+        html += `<div onclick="document.getElementById('filterPerson').value='${escapeHtml(keyVal)}';renderBooksTable();" class="cursor-pointer rounded-2xl p-4 text-white shadow-md bg-gradient-to-br ${colors[(i+1)%colors.length]} btn-3d"><p class="text-xs font-medium truncate">${escapeHtml(formatDisplayPersonName(keyVal))}</p><p class="text-3xl font-bold mt-1">${cnt}</p><p class="text-xs mt-1 font-medium">เรื่อง</p></div>`;
+      });
+      document.getElementById('kpiContainer').innerHTML = html;
+      renderBooksTable();
+    }
+
+    function renderBooksTable() {
+      const fy = document.getElementById('filterFiscal').value;
+      const person = document.getElementById('filterPerson').value;
+      const q = document.getElementById('searchInput').value.toLowerCase().trim();
+      const rows = appData.books.filter(b => {
+        if (fy !== 'ALL' && b.fiscalYear !== fy) return false;
+        if (!matchesPersonFilter(b.assignees, person)) return false;
+        if (q) {
+          const hay = `${b.receiveNo||''} ${b.bookNo||''} ${toThaiBEDate(b.sentDate)} ${b.subject} ${b.agency} ${b.recipient} ${(b.assignees||[]).join(' ')}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const tbody = document.getElementById('booksTableBody');
+      const empty = document.getElementById('emptyBooks');
+      if (!rows.length) { tbody.innerHTML = ''; empty.classList.remove('hidden-el'); return; }
+      empty.classList.add('hidden-el');
+
+      tbody.innerHTML = rows.map(b => {
+        const assigneeList = Array.isArray(b.assignees) ? b.assignees : [];
+        const names = assigneeList.length ? assigneeList.map(n => `<span class="pill-3d ${getPersonPillClass(n)}">${escapeHtml(formatDisplayPersonName(n))}</span>`).join(' ') : '<span class="text-xs text-slate-500 font-medium">-</span>';
+        const modeText = (b.meetingMode && b.meetingMode !== '-') ? ` (${escapeHtml(b.meetingMode)})` : '';
+        const mtRange = formatDateRangeBE(b.meetingDate, b.meetingEndDate);
+        const meetingBadge = b.hasMeeting ? `<div class="mt-1.5 inline-flex flex-wrap items-center gap-1 px-2.5 py-0.5 rounded-lg bg-amber-100 border border-amber-400 text-xs text-amber-950 font-semibold"><i class="fa-solid fa-calendar-day"></i> ประชุม ${escapeHtml(mtRange)} ${escapeHtml(b.meetingTime||'')}${modeText}</div>` : '';
+        const adminActions = isBookAdmin() ? `<button onclick="editBook('${escapeHtml(b.id)}')" class="p-1.5 rounded-lg bg-sky-100 text-sky-900 border border-sky-300 text-xs btn-3d" title="แก้ไข"><i class="fa-solid fa-pen"></i></button><button onclick="handleDeleteBook('${escapeHtml(b.id)}')" class="p-1.5 rounded-lg bg-rose-100 text-rose-800 border border-rose-300 text-xs btn-3d" title="ลบ"><i class="fa-solid fa-trash"></i></button>` : '';
+        const safeUrl = (b.fileUrl && /^https:\/\//i.test(b.fileUrl)) ? b.fileUrl : '';
+        return `
+          <tr class="hover:brightness-[0.985] transition">
+            <td class="px-2.5 py-3 text-xs font-bold text-emerald-950 bg-emerald-50/90 align-top">${escapeHtml(b.receiveNo||'-')}</td>
+            <td class="px-2.5 py-3 text-xs font-semibold text-sky-950 bg-sky-50/90 align-top">${escapeHtml(b.bookNo||'-')}</td>
+            <td class="px-2.5 py-3 text-xs font-medium text-sky-950 bg-cyan-50/80 align-top">${escapeHtml(toThaiBEDate(b.sentDate))}</td>
+            <td class="px-3.5 py-3 bg-white align-top"><p class="font-bold text-slate-950 leading-snug">${escapeHtml(b.subject)}</p><p class="text-xs font-medium text-slate-700 mt-1">${linkifyText(b.agency||'-')}</p>${meetingBadge}</td>
+            <td class="px-2.5 py-3 text-xs font-medium text-emerald-950 bg-emerald-50/75 align-top">${escapeHtml(toThaiBEDate(b.receiveDate))}<br><span class="text-[10px] text-emerald-800 font-bold">ปีงบ ${escapeHtml(b.fiscalYear)}</span></td>
+            <td class="px-2.5 py-3 text-xs font-medium text-amber-950 bg-amber-50/85 align-top">${linkifyText(b.recipient||'-')}</td>
+            <td class="px-2.5 py-3 bg-orange-50/80 align-top"><div class="flex flex-wrap gap-1">${names}</div></td>
+            <td class="px-2.5 py-3 bg-teal-50/80 align-top">${renderNotifySummaryBadge(b)}</td>
+            <td class="px-2.5 py-3 text-center bg-slate-50 align-top"><div class="flex flex-col items-center gap-1.5">${safeUrl ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-900 border border-rose-300 text-xs font-bold btn-3d"><i class="fa-solid fa-file-pdf mr-1"></i>PDF</a>` : '<span class="text-xs text-slate-500">-</span>'}${adminActions ? `<div class="flex items-center gap-1">${adminActions}</div>` : ''}</div></td>
+          </tr>`;
+      }).join('');
+    }
+
+    function resolveEventPeople(ev) {
+      let list = parsePeopleFallback(ev.people);
+      if (!list.length && ev.id) {
+        if (ev.source === 'หนังสือรับ') { const b = (appData.books || []).find(x => x.id === ev.id); if (b) list = parsePeopleFallback(b.assignees); }
+        else { const m = (appData.meetings || []).find(x => x.id === ev.id); if (m) list = parsePeopleFallback(m.attendees); }
+      }
+      return Array.from(new Set(list));
+    }
+
+    function collectCalendarEvents() {
+      const events = [];
+      (appData.books || []).filter(b => b.hasMeeting || b.meetingDate).forEach(b => {
+        const isoStart = toISOInputDate(b.meetingDate); if (!isoStart) return;
+        const isoEnd = toISOInputDate(b.meetingEndDate) || isoStart;
+        events.push({ id: b.id, isoDate: isoStart, isoEndDate: isoEnd >= isoStart ? isoEnd : isoStart, dateDisplay: formatDateRangeBE(b.meetingDate, b.meetingEndDate), title: b.subject, agency: b.agency || '', recipient: b.recipient || '', details: b.details || '', time: b.meetingTime || '-', mode: b.meetingMode || 'Onsite', location: b.meetingLocation || '-', people: b.assignees || [], ackList: b.ackList || [], lineAckNames: b.lineAckNames || [], ackDetails: b.ackDetails || [], source: 'หนังสือรับ', fileUrl: b.fileUrl || '' });
+      });
+      (appData.meetings || []).filter(m => m.meetingDate).forEach(m => {
+        const isoStart = toISOInputDate(m.meetingDate); if (!isoStart) return;
+        const isoEnd = toISOInputDate(m.meetingEndDate) || isoStart;
+        events.push({ id: m.id, isoDate: isoStart, isoEndDate: isoEnd >= isoStart ? isoEnd : isoStart, dateDisplay: formatDateRangeBE(m.meetingDate, m.meetingEndDate), title: m.title, agency: m.agency || '', recipient: '', details: m.details || '', time: m.meetingTime || '-', mode: m.meetingMode || 'Onsite', location: m.location || '-', people: m.attendees || [], ackList: m.ackList || [], lineAckNames: m.lineAckNames || [], ackDetails: m.ackDetails || [], source: 'แจ้งเตือนประชุม', fileUrl: '' });
+      });
+      return events;
+    }
+
+    function eventCoversISO(ev, iso) { return ev.isoDate <= iso && iso <= (ev.isoEndDate || ev.isoDate); }
+    function shiftEventCal(d) { eventCalMonth += d; if (eventCalMonth < 0) { eventCalMonth = 11; eventCalYearAD--; } else if (eventCalMonth > 11) { eventCalMonth = 0; eventCalYearAD++; } renderEventCalendar(); }
+    function selectEventDay(iso) { selectedEventDateISO = iso; renderEventCalendar(); }
+
+    function renderEventCalendar() {
+      const person = document.getElementById('calFilterPerson').value;
+      const mode = document.getElementById('calFilterMode').value;
+      const showHolidays = document.getElementById('calToggleHolidays') ? document.getElementById('calToggleHolidays').checked : true;
+      const allEvents = collectCalendarEvents().map(ev => ({ ...ev, people: resolveEventPeople(ev) }));
+      const events = (mode === 'HOLIDAY') ? [] : allEvents.filter(ev => matchesPersonFilter(ev.people, person) && (mode === 'ALL' || ev.mode === mode));
+      const todayISO = getTodayISO();
+      if (!selectedEventDateISO) selectedEventDateISO = todayISO;
+      const yBE = normalizeYearBE(eventCalYearAD + 543);
+      document.getElementById('eventCalTitle').textContent = `${THAI_MONTH_NAMES[eventCalMonth]} พ.ศ. ${yBE}`;
+
+      const first = new Date(eventCalYearAD, eventCalMonth, 1).getDay();
+      const days = new Date(eventCalYearAD, eventCalMonth + 1, 0).getDate();
+      let html = '<div></div>'.repeat(first);
+
+      for (let d = 1; d <= days; d++) {
+        const iso = `${eventCalYearAD}-${String(eventCalMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+        const holidays = (showHolidays || mode === 'HOLIDAY') && (person === 'ALL' || mode === 'HOLIDAY') ? getOfficialHolidaysForISO(iso) : [];
+        const dayEvs = events.filter(e => eventCoversISO(e, iso));
+        const holidayChips = holidays.map(h => `<div class="mt-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-violet-100 text-violet-950 border border-violet-300 truncate"><i class="fa-solid fa-landmark mr-0.5"></i>${escapeHtml(h.title)}</div>`).join('');
+        const chips = dayEvs.slice(0, 2).map(ev => {
+          const namesText = (ev.people || []).map(formatDisplayPersonName).filter(Boolean).join(', ');
+          const nameLine = namesText ? `<div class="text-[9px] font-medium text-slate-700 truncate mt-0.5"><i class="fa-solid fa-user text-[8px] mr-0.5"></i>${escapeHtml(namesText)}</div>` : '';
+          return `<div class="mt-1 px-1.5 py-0.5 rounded text-[10px] font-semibold ${ev.mode==='Online'?'bg-sky-100 text-sky-950':'bg-emerald-100 text-emerald-950'}"><div class="truncate">${escapeHtml(ev.time.slice(0,5))} ${escapeHtml(ev.title)}</div>${nameLine}</div>`;
+        }).join('');
+        const moreBadge = dayEvs.length > 2 ? `<div class="mt-0.5 text-[10px] font-bold text-sky-800">+${dayEvs.length - 2} รายการ</div>` : '';
+        const hasHolidayBg = holidays.length > 0 && iso !== todayISO && selectedEventDateISO !== iso;
+        html += `<button type="button" onclick="selectEventDay('${iso}')" class="min-h-[82px] p-1.5 rounded-xl border border-slate-200 text-left align-top ${selectedEventDateISO===iso?'ring-2 ring-sky-700 bg-sky-50':(hasHolidayBg?'bg-violet-50/70':'bg-white')} ${iso===todayISO?'today-cell':''}"><div class="font-bold text-slate-800">${d}</div>${holidayChips}${chips}${moreBadge}</button>`;
+      }
+      document.getElementById('eventCalGrid').innerHTML = html;
+      renderEventDayDetail(events, selectedEventDateISO, mode, person, showHolidays);
+    }
+
+    function renderEventDayDetail(filteredEvents, targetIso = selectedEventDateISO, filterMode = 'ALL', filterPerson = 'ALL', showHolidays = true) {
+      const box = document.getElementById('eventDetailList');
+      const iso = targetIso || getTodayISO();
+      const holidays = (showHolidays || filterMode === 'HOLIDAY') && (filterPerson === 'ALL' || filterMode === 'HOLIDAY') ? getOfficialHolidaysForISO(iso) : [];
+      const list = (filterMode === 'HOLIDAY') ? [] : filteredEvents.filter(e => eventCoversISO(e, iso));
+      const holidayCards = holidays.map(h => `<div class="p-3.5 rounded-xl bg-violet-50 border border-violet-300 flex items-center justify-between gap-2 shadow-sm"><div><span class="font-bold text-violet-950"><i class="fa-solid fa-landmark mr-1.5"></i>${escapeHtml(h.title)}</span><p class="text-xs text-violet-800 mt-0.5">🗓️ ${escapeHtml(toThaiBEDate(iso))}</p></div><span class="pill-3d pill-violet">วันสำคัญทางราชการ</span></div>`).join('');
+      if (!holidayCards && !list.length) { box.innerHTML = `<p class="text-slate-600 font-medium">ไม่มีกิจกรรมในวันที่ ${escapeHtml(toThaiBEDate(iso))}</p>`; return; }
+      const eventCards = list.map(ev => {
+        const peopleList = resolveEventPeople(ev);
+        const ackEntries = collectAckEntries(ev);
+        const ackByKey = new Map(ackEntries.map(a => [normalizeNameKey(a.name), a]));
+        const peopleBadges = peopleList.length ? peopleList.map(p => {
+          const display = formatDisplayPersonName(p);
+          const ackInfo = ackByKey.get(normalizeNameKey(p));
+          return ackInfo ? `<span class="pill-3d pill-emerald">${escapeHtml(display)} · รับทราบแล้ว${ackInfo.ackedAt ? ` เมื่อ ${escapeHtml(ackInfo.ackedAt)}` : ''}</span>` : `<span class="pill-3d pill-sky">${escapeHtml(display)}</span>`;
+        }).join(' ') : '<span class="text-xs text-slate-500">ไม่ระบุผู้รับผิดชอบ/ผู้เข้าร่วม</span>';
+        const bottomLineHtml = (ev.source === 'หนังสือรับ') ? `<p class="text-xs text-slate-800"><span class="font-semibold text-slate-900">หน่วยงานส่ง:</span> ${linkifyText(ev.agency || '-')} <span class="text-slate-400 mx-1">|</span> <span class="font-semibold text-slate-900">เรียน:</span> ${linkifyText(ev.recipient || '-')}</p>` : `<p class="text-xs text-slate-800">${linkifyText(ev.details || '-')}</p>`;
+        const modeLabel = (ev.mode && ev.mode !== '-') ? ` · ${escapeHtml(ev.mode)}` : '';
+        return `<div class="p-4 rounded-xl bg-white border border-sky-200 space-y-2 shadow-sm"><div class="flex justify-between items-start gap-2"><span class="font-bold text-sky-950">${escapeHtml(ev.title)}</span><span class="pill-3d pill-orange">${escapeHtml(ev.source)}${modeLabel}</span></div><p class="text-xs text-slate-700">🗓️ ${escapeHtml(ev.dateDisplay || toThaiBEDate(ev.isoDate))} | ⏰ ${escapeHtml(ev.time)} | 📍 ${linkifyText(ev.location)}</p><div class="flex flex-wrap gap-1.5 items-center pt-0.5"><span class="text-xs font-semibold text-slate-700"><i class="fa-solid fa-users mr-1 text-emerald-700"></i>ผู้รับผิดชอบ/ผู้เข้าร่วม:</span>${peopleBadges}</div>${bottomLineHtml}</div>`;
+      }).join('');
+      box.innerHTML = holidayCards + eventCards;
+    }
+
+    function handlePdfSelected(file) {
+      if (!isBookAdmin()) return openAdminModal('addBook');
+      if (!file || file.type !== 'application/pdf') return showToast('กรุณาเลือกไฟล์ PDF เท่านั้นครับ', 'bg-rose-600');
+      const status = document.getElementById('uploadStatus');
+      const auth = getAdminAuthParams();
+      status.textContent = 'กำลังอัปโหลดและอ่าน PDF...';
+      const reader = new FileReader();
+      reader.onload = evt => {
+        google.script.run
+          .withSuccessHandler(res => {
+            if (res && res.success) {
+              document.getElementById('bookFileUrl').value = res.fileUrl || '';
+              document.getElementById('bookFileId').value = res.fileId || '';
+              const p = res.parsed || {};
+              if (p.bookNo) document.getElementById('bookNo').value = p.bookNo;
+              if (p.agency) document.getElementById('bookAgency').value = p.agency;
+              if (p.sentDate) document.getElementById('bookSentDate').value = toThaiBEDate(p.sentDate);
+              if (p.subject) document.getElementById('bookSubject').value = p.subject;
+              if (p.recipient) document.getElementById('bookRecipient').value = p.recipient;
+              status.textContent = res.message || 'อัปโหลดสำเร็จ';
+            } else status.textContent = (res && res.message) || 'อ่าน PDF ไม่สำเร็จ';
+          })
+          .withFailureHandler(err => { status.textContent = ''; handleAdminAuthError(err, 'addBook'); })
+          .uploadAndParsePDF(evt.target.result.split(',')[1], file.name, auth.username, auth.password);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleSaveBook(e) {
+      e.preventDefault();
+      if (!isBookAdmin()) return openAdminModal('addBook');
+      const assignees = Array.from(document.querySelectorAll('input[name="assignees"]:checked')).map(c => c.value);
+      if (!assignees.length) return showToast('กรุณาเลือกผู้รับผิดชอบอย่างน้อย 1 คนครับ', 'bg-rose-600');
+      const hasMeeting = document.getElementById('bookHasMeeting').checked;
+      const dayType = document.querySelector('input[name="bookMeetingDayType"]:checked')?.value || 'single';
+      const bookId = document.getElementById('bookId').value.trim();
+      const auth = getAdminAuthParams();
+      const payload = {
+        id: bookId, receiveNo: document.getElementById('bookReceiveNo').value.trim(), bookNo: document.getElementById('bookNo').value.trim(),
+        sentDate: document.getElementById('bookSentDate').value.trim(), receiveDate: document.getElementById('bookReceiveDate').value.trim(),
+        subject: document.getElementById('bookSubject').value, agency: document.getElementById('bookAgency').value, recipient: document.getElementById('bookRecipient').value,
+        assignees, fileUrl: document.getElementById('bookFileUrl').value, fileId: document.getElementById('bookFileId').value, createdBy: auth.username || 'admin',
+        hasMeeting, meetingDate: hasMeeting ? document.getElementById('bookMeetingDate').value.trim() : '',
+        meetingEndDate: (hasMeeting && dayType === 'multi') ? document.getElementById('bookMeetingEndDate').value.trim() : '',
+        meetingTime: hasMeeting ? getResolvedTime('bookMeetingTime', 'bookCustomTime') : '', meetingMode: hasMeeting ? document.getElementById('bookMeetingMode').value : '',
+        meetingLocation: hasMeeting ? document.getElementById('bookMeetingLocation').value.trim() : '', resendLine: bookId ? document.getElementById('bookResendLine').checked : true
+      };
+      const btn = document.getElementById('btnSaveBook'); btn.disabled = true;
+      google.script.run.withSuccessHandler(res => { btn.disabled = false; showToast(res.message); resetBookForm(); loadData(); switchTab('dashboard'); }).withFailureHandler(err => { btn.disabled = false; handleAdminAuthError(err, 'addBook'); }).saveBook(payload, auth.username, auth.password);
+    }
+
+    function resetBookForm() {
+      document.getElementById('bookId').value = ''; document.getElementById('bookReceiveNo').value = getNextReceiveNo();
+      document.getElementById('bookNo').value = ''; document.getElementById('bookSentDate').value = '';
+      document.getElementById('bookSubject').value = ''; document.getElementById('bookAgency').value = '';
+      document.getElementById('bookRecipient').value = ''; document.getElementById('bookFileUrl').value = '';
+      document.getElementById('bookFileId').value = ''; document.getElementById('uploadStatus').textContent = '';
+      document.getElementById('bookHasMeeting').checked = false; document.getElementById('bookMeetingFields').classList.add('hidden-el');
+      document.querySelector('input[name="bookMeetingDayType"][value="single"]').checked = true;
+      document.getElementById('bookMeetingDate').value = ''; document.getElementById('bookMeetingEndDate').value = ''; toggleBookMeetingEndDate();
+      document.getElementById('bookResendLine').checked = false; document.getElementById('bookResendWrap').classList.add('hidden-el');
+      document.getElementById('bookFormTitle').innerHTML = '<i class="fa-solid fa-file-pdf text-rose-600 mr-2"></i>ลงรับหนังสือราชการใหม่';
+      document.querySelectorAll('input[name="assignees"]').forEach(c => c.checked = false); setDefaultDate();
+    }
+
+    function editBook(id) {
+      if (!isBookAdmin()) return openAdminModal();
+      const b = appData.books.find(x => x.id === id); if (!b) return;
+      switchTab('addBook');
+      document.getElementById('bookFormTitle').innerHTML = '<i class="fa-solid fa-pen-to-square text-sky-600 mr-2"></i>แก้ไขหนังสือรับ';
+      document.getElementById('bookId').value = b.id; document.getElementById('bookReceiveNo').value = b.receiveNo || ''; document.getElementById('bookNo').value = b.bookNo || '';
+      document.getElementById('bookSentDate').value = b.sentDate ? toThaiBEDate(b.sentDate) : ''; document.getElementById('bookReceiveDate').value = b.receiveDate ? toThaiBEDate(b.receiveDate) : '';
+      document.getElementById('bookSubject').value = b.subject; document.getElementById('bookAgency').value = b.agency; document.getElementById('bookRecipient').value = b.recipient;
+      document.getElementById('bookFileUrl').value = b.fileUrl; document.getElementById('bookFileId').value = b.fileId;
+      document.getElementById('bookHasMeeting').checked = Boolean(b.hasMeeting); document.getElementById('bookMeetingFields').classList.toggle('hidden-el', !b.hasMeeting);
+      document.getElementById('bookMeetingDate').value = b.meetingDate ? toThaiBEDate(b.meetingDate) : '';
+      const hasMulti = Boolean(b.meetingEndDate && b.meetingEndDate !== b.meetingDate);
+      document.querySelector(`input[name="bookMeetingDayType"][value="${hasMulti ? 'multi' : 'single'}"]`).checked = true; toggleBookMeetingEndDate();
+      document.getElementById('bookMeetingEndDate').value = hasMulti ? toThaiBEDate(b.meetingEndDate) : '';
+      setTimeSelectValue('bookMeetingTime', 'bookCustomTime', b.meetingTime || ''); document.getElementById('bookMeetingMode').value = b.meetingMode || 'Onsite'; document.getElementById('bookMeetingLocation').value = b.meetingLocation || '';
+      document.querySelectorAll('input[name="assignees"]').forEach(c => c.checked = matchesPersonFilter(b.assignees, c.value));
+      document.getElementById('bookResendLine').checked = false; document.getElementById('bookResendWrap').classList.remove('hidden-el');
+    }
+
+    function handleDeleteBook(id) {
+      if (!isBookAdmin()) return openAdminModal();
+      if (!confirm('ยืนยันการลบรายการหนังสือนี้หรือไม่ครับ?')) return;
+      const auth = getAdminAuthParams();
+      google.script.run.withSuccessHandler(res => { showToast(res.message); loadData(); }).withFailureHandler(err => handleAdminAuthError(err, 'dashboard')).deleteBook(id, auth.username, auth.password);
+    }
+
+    function resetMeetingForm() { document.getElementById('mtId').value = ''; document.getElementById('mtTitle').value = ''; document.getElementById('mtEndDate').value = ''; document.querySelector('input[name="mtDayType"][value="single"]').checked = true; toggleMtEndDate(); document.getElementById('mtResendWrap').classList.add('hidden-el'); setDefaultDate(); }
+    function editMeeting(id) {
+      if (!isFullAdmin()) return showToast('สิทธิ์เข้าถึงทั้งหมดเฉพาะ admin / sum เท่านั้นครับ', 'bg-rose-600');
+      const m = (appData.meetings || []).find(x => x.id === id); if (!m) return;
+      switchTab('meeting');
+      document.getElementById('mtId').value = m.id; document.getElementById('mtTitle').value = m.title || ''; document.getElementById('mtDate').value = m.meetingDate ? toThaiBEDate(m.meetingDate) : '';
+      const hasMulti = Boolean(m.meetingEndDate && m.meetingEndDate !== m.meetingDate);
+      document.querySelector(`input[name="mtDayType"][value="${hasMulti ? 'multi' : 'single'}"]`).checked = true; toggleMtEndDate();
+      document.getElementById('mtEndDate').value = hasMulti ? toThaiBEDate(m.meetingEndDate) : '';
+      setTimeSelectValue('mtTime', 'mtCustomTime', m.meetingTime || ''); document.getElementById('mtMode').value = m.meetingMode || '-'; document.getElementById('mtLocation').value = m.location || ''; document.getElementById('mtDetails').value = m.details || '';
+      document.getElementById('mtResendWrap').classList.remove('hidden-el');
+    }
+    function handleDeleteMeeting(id) {
+      if (!isFullAdmin()) return;
+      if (!confirm('ยืนยันการลบรายการแจ้งเตือนประชุมนี้หรือไม่ครับ?')) return;
+      const auth = getAdminAuthParams();
+      google.script.run.withSuccessHandler(res => { showToast(res.message); loadData(); }).withFailureHandler(err => handleAdminAuthError(err, 'meeting')).deleteMeeting(id, auth.username, auth.password);
+    }
+    function handleSendMeeting(e) {
+      e.preventDefault(); if (!isFullAdmin()) return;
+      const attendees = Array.from(document.querySelectorAll('input[name="mtAttendees"]:checked')).map(c => c.value);
+      const dayType = document.querySelector('input[name="mtDayType"]:checked')?.value || 'single';
+      const mtId = document.getElementById('mtId').value.trim(); const auth = getAdminAuthParams();
+      google.script.run.withSuccessHandler(res => { showToast(res.message, 'bg-orange-600'); resetMeetingForm(); loadData(); }).withFailureHandler(err => handleAdminAuthError(err, 'meeting')).sendMeetingNotification({
+        id: mtId, title: document.getElementById('mtTitle').value, meetingDate: document.getElementById('mtDate').value.trim(),
+        meetingEndDate: (dayType === 'multi') ? document.getElementById('mtEndDate').value.trim() : '',
+        meetingTime: getResolvedTime('mtTime', 'mtCustomTime'), meetingMode: document.getElementById('mtMode').value,
+        location: document.getElementById('mtLocation').value, details: document.getElementById('mtDetails').value,
+        attendees, resendLine: mtId ? document.getElementById('mtResendLine').checked : true, sentBy: auth.username || 'admin'
+      }, auth.username, auth.password);
+    }
+    function renderMeetingHistory() {
+      const box = document.getElementById('meetingHistory');
+      if (!isFullAdmin()) { box.innerHTML = ''; return; }
+      if (!appData.meetings.length) { box.innerHTML = '<p class="text-sm text-slate-600">ยังไม่มีประวัติการแจ้งเตือนประชุม</p>'; return; }
+      box.innerHTML = appData.meetings.map(m => {
+        const modeTxt = (m.meetingMode && m.meetingMode !== '-') ? ` (${escapeHtml(m.meetingMode)})` : '';
+        const mtRange = formatDateRangeBE(m.meetingDate, m.meetingEndDate);
+        return `<div class="p-3 rounded-xl bg-orange-50/80 border border-orange-200 text-sm"><div class="flex justify-between items-start gap-2 font-semibold text-orange-950"><span>${escapeHtml(m.title)}</span><div class="flex gap-1.5"><button type="button" onclick="editMeeting('${escapeHtml(m.id)}')" class="px-2 py-1 rounded-lg bg-sky-100 text-sky-900 text-xs">แก้ไข</button><button type="button" onclick="handleDeleteMeeting('${escapeHtml(m.id)}')" class="px-2 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs">ลบ</button></div></div><p class="text-xs text-slate-700 mt-1">${escapeHtml(mtRange)} | ${escapeHtml(m.meetingTime)}${modeTxt} | ณ ${linkifyText(m.location)}</p><div class="mt-1.5">${renderNotifySummaryBadge(m)}</div></div>`;
+      }).join('');
+    }
+    function handleSaveGroupId(e) { e.preventDefault(); if (!isFullAdmin()) return; const auth = getAdminAuthParams(); google.script.run.withSuccessHandler(res => { showToast(res.message); loadData(); }).withFailureHandler(err => handleAdminAuthError(err, 'users')).saveLineGroupId(document.getElementById('lineGroupIdInput').value, auth.username, auth.password); }
+    function renderUsersTable() {
+      if (!isFullAdmin()) { document.getElementById('usersTableBody').innerHTML = ''; return; }
+      document.getElementById('usersTableBody').innerHTML = appData.users.map(u => `<tr><td class="px-3 py-2 font-medium">${escapeHtml(formatDisplayPersonName(u.fullName))}<br><span class="text-xs text-slate-600">${escapeHtml(u.position)}</span></td><td class="px-3 py-2 text-xs font-semibold">${escapeHtml(u.shortName||'-')}</td><td class="px-3 py-2 font-mono text-xs">${escapeHtml(u.lineUserId||'-')}</td><td class="px-3 py-2 text-center"><button type="button" onclick="fillUserForm('${escapeHtml(u.username)}')" class="p-1.5 rounded bg-sky-100 text-sky-900 text-xs mr-1"><i class="fa-solid fa-pen"></i></button>${!['admin','yoh'].includes(String(u.username||'').toLowerCase())?`<button type="button" onclick="handleDeleteUser('${escapeHtml(u.username)}')" class="p-1.5 rounded bg-rose-100 text-rose-800 text-xs"><i class="fa-solid fa-trash"></i></button>`:''}</td></tr>`).join('');
+    }
+    function fillUserForm(username) { const u = appData.users.find(x => x.username === username); if (!u) return; document.getElementById('uUsername').value = u.username; document.getElementById('uShortName').value = u.shortName; document.getElementById('uFullName').value = formatDisplayPersonName(u.fullName); document.getElementById('uPosition').value = u.position; document.getElementById('uLineId').value = u.lineUserId; }
+    function handleSaveUser(e) { e.preventDefault(); if (!isFullAdmin()) return; const auth = getAdminAuthParams(); google.script.run.withSuccessHandler(res => { showToast(res.message); e.target.reset(); loadData(); }).withFailureHandler(err => handleAdminAuthError(err, 'users')).saveUser({ username: document.getElementById('uUsername').value, shortName: document.getElementById('uShortName').value, fullName: document.getElementById('uFullName').value, position: document.getElementById('uPosition').value, role: document.getElementById('uUsername').value==='admin'?'admin':(document.getElementById('uUsername').value==='yoh'?'book_admin':'staff'), lineUserId: document.getElementById('uLineId').value }, auth.username, auth.password); }
+    function handleDeleteUser(username) { if (!isFullAdmin()) return; if (!confirm('ยืนยันการลบรายชื่อ ' + username + ' ?')) return; const auth = getAdminAuthParams(); google.script.run.withSuccessHandler(res => { showToast(res.message); loadData(); }).withFailureHandler(err => handleAdminAuthError(err, 'users')).deleteUser(username, auth.username, auth.password); }
+  </script>
+</body>
+</html>
