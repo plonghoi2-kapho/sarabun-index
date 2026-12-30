@@ -684,7 +684,7 @@
       const checkedAssignees = Array.from(document.querySelectorAll('input[name="assignees"]:checked')).map(c => c.value);
       const checkedMt = Array.from(document.querySelectorAll('input[name="mtAttendees"]:checked')).map(c => c.value);
 
-      fetch(API_URL + '?action=getAllData')
+      fetch(API_URL + '?action=getAllData&_t=' + Date.now(), { cache: 'no-store' })
         .then(r => r.json())
         .then(res => {
           const data = (res && res.data) ? res.data : (res && res.result) ? res.result : {};
