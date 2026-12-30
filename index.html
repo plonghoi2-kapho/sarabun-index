@@ -22,13 +22,9 @@
 
     body[data-role="book_admin"] .full-admin-only-el,
     body[data-role="guest"] .full-admin-only-el,
-    body:not([data-role]) .full-admin-only-el {
-      display: none !important;
-    }
+    body:not([data-role]) .full-admin-only-el { display: none !important; }
     body[data-role="guest"] .admin-only-el,
-    body:not([data-role]) .admin-only-el {
-      display: none !important;
-    }
+    body:not([data-role]) .admin-only-el { display: none !important; }
 
     .pill-3d {
       display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 9999px;
@@ -40,8 +36,6 @@
     .pill-sky    { background: linear-gradient(180deg, #e0f2fe 0%, #7dd3fc 100%); color: #0c4a6e; border-color: #38bdf8; }
     .pill-emerald{ background: linear-gradient(180deg, #d1fae5 0%, #6ee7b7 100%); color: #064e3b; border-color: #34d399; }
     .pill-rose   { background: linear-gradient(180deg, #ffe4e6 0%, #fda4af 100%); color: #881337; border-color: #fb7185; }
-    .pill-amber  { background: linear-gradient(180deg, #fef3c7 0%, #fcd34d 100%); color: #78350f; border-color: #fbbf24; }
-    .pill-teal   { background: linear-gradient(180deg, #ccfbf1 0%, #5eead4 100%); color: #134e4a; border-color: #2dd4bf; }
     .pill-violet { background: linear-gradient(180deg, #ede9fe 0%, #c4b5fd 100%); color: #4c1d95; border-color: #a78bfa; }
 
     .btn-3d {
@@ -123,15 +117,8 @@
         <div class="glass rounded-2xl shadow-lg border border-sky-200 overflow-x-auto">
           <table class="book-table min-w-[920px] text-xs sm:text-sm text-left">
             <colgroup>
-              <col style="width: 6%;">
-              <col style="width: 9%;">
-              <col style="width: 8%;">
-              <col style="width: 31%;">
-              <col style="width: 8%;">
-              <col style="width: 11%;">
-              <col style="width: 10%;">
-              <col style="width: 11%;">
-              <col style="width: 6%;">
+              <col style="width: 6%;"><col style="width: 9%;"><col style="width: 8%;"><col style="width: 31%;">
+              <col style="width: 8%;"><col style="width: 11%;"><col style="width: 10%;"><col style="width: 11%;"><col style="width: 6%;">
             </colgroup>
             <thead class="bg-gradient-to-r from-sky-700 via-emerald-700 to-orange-600 text-white">
               <tr>
@@ -215,40 +202,13 @@
             <input type="hidden" id="bookFileUrl">
             <input type="hidden" id="bookFileId">
 
-            <div>
-              <label class="block text-sm font-semibold text-slate-800 mb-1">เลขที่รับ *</label>
-              <input type="text" id="bookReceiveNo" required class="w-full px-3 py-2 rounded-xl border border-emerald-300 outline-none">
-            </div>
-            <div>
-              <label class="block text-sm font-semibold text-slate-800 mb-1">ที่ (เลขที่หนังสือ)</label>
-              <input type="text" id="bookNo" class="w-full px-3 py-2 rounded-xl border border-sky-300 outline-none">
-            </div>
-            <div>
-              <label class="block text-sm font-semibold text-slate-800 mb-1">ลงวันที่ (วว-ดด-พ.ศ.)</label>
-              <div class="flex items-center gap-1.5">
-                <input type="text" id="bookSentDate" placeholder="22-12-2569" class="w-full px-3 py-2 rounded-xl border border-sky-300 bg-white outline-none">
-                <button type="button" onclick="openThaiCalendar('bookSentDate')" class="px-3 py-2 rounded-xl border border-sky-300 bg-sky-50 text-sky-800"><i class="fa-regular fa-calendar-days"></i></button>
-              </div>
-            </div>
-            <div>
-              <label class="block text-sm font-semibold text-slate-800 mb-1">วันที่ลงรับหนังสือ (วว-ดด-พ.ศ.) *</label>
-              <div class="flex items-center gap-1.5">
-                <input type="text" id="bookReceiveDate" required placeholder="22-12-2569" class="w-full px-3 py-2 rounded-xl border border-emerald-300 bg-white outline-none">
-                <button type="button" onclick="openThaiCalendar('bookReceiveDate')" class="px-3 py-2 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-800"><i class="fa-regular fa-calendar-days"></i></button>
-              </div>
-            </div>
-            <div class="md:col-span-2">
-              <label class="block text-sm font-semibold text-slate-800 mb-1">เรื่อง *</label>
-              <input type="text" id="bookSubject" required class="w-full px-3 py-2 rounded-xl border border-sky-300 outline-none">
-            </div>
-            <div>
-              <label class="block text-sm font-semibold text-slate-800 mb-1">ชื่อหน่วยงานที่ส่ง *</label>
-              <input type="text" id="bookAgency" required class="w-full px-3 py-2 rounded-xl border border-sky-300 outline-none">
-            </div>
-            <div>
-              <label class="block text-sm font-semibold text-slate-800 mb-1">เรียน</label>
-              <input type="text" id="bookRecipient" class="w-full px-3 py-2 rounded-xl border border-orange-300 outline-none">
-            </div>
+            <div><label class="block text-sm font-semibold text-slate-800 mb-1">เลขที่รับ *</label><input type="text" id="bookReceiveNo" required class="w-full px-3 py-2 rounded-xl border border-emerald-300 outline-none"></div>
+            <div><label class="block text-sm font-semibold text-slate-800 mb-1">ที่ (เลขที่หนังสือ)</label><input type="text" id="bookNo" class="w-full px-3 py-2 rounded-xl border border-sky-300 outline-none"></div>
+            <div><label class="block text-sm font-semibold text-slate-800 mb-1">ลงวันที่ (วว-ดด-พ.ศ.)</label><div class="flex items-center gap-1.5"><input type="text" id="bookSentDate" placeholder="22-12-2569" class="w-full px-3 py-2 rounded-xl border border-sky-300 bg-white outline-none"><button type="button" onclick="openThaiCalendar('bookSentDate')" class="px-3 py-2 rounded-xl border border-sky-300 bg-sky-50 text-sky-800"><i class="fa-regular fa-calendar-days"></i></button></div></div>
+            <div><label class="block text-sm font-semibold text-slate-800 mb-1">วันที่ลงรับหนังสือ (วว-ดด-พ.ศ.) *</label><div class="flex items-center gap-1.5"><input type="text" id="bookReceiveDate" required placeholder="22-12-2569" class="w-full px-3 py-2 rounded-xl border border-emerald-300 bg-white outline-none"><button type="button" onclick="openThaiCalendar('bookReceiveDate')" class="px-3 py-2 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-800"><i class="fa-regular fa-calendar-days"></i></button></div></div>
+            <div class="md:col-span-2"><label class="block text-sm font-semibold text-slate-800 mb-1">เรื่อง *</label><input type="text" id="bookSubject" required class="w-full px-3 py-2 rounded-xl border border-sky-300 outline-none"></div>
+            <div><label class="block text-sm font-semibold text-slate-800 mb-1">ชื่อหน่วยงานที่ส่ง *</label><input type="text" id="bookAgency" required class="w-full px-3 py-2 rounded-xl border border-sky-300 outline-none"></div>
+            <div><label class="block text-sm font-semibold text-slate-800 mb-1">เรียน</label><input type="text" id="bookRecipient" class="w-full px-3 py-2 rounded-xl border border-orange-300 outline-none"></div>
 
             <div class="md:col-span-2 rounded-2xl border border-orange-300 bg-orange-50/70 p-4 space-y-3">
               <label class="flex items-center gap-2 cursor-pointer font-semibold text-orange-950 text-sm">
@@ -258,73 +218,20 @@
               <div id="bookMeetingFields" class="hidden-el grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
                 <div class="md:col-span-2 flex flex-wrap items-center gap-4">
                   <span class="text-xs font-semibold text-slate-800">จำนวนวันประชุม:</span>
-                  <label class="inline-flex items-center gap-1.5 text-xs font-medium cursor-pointer">
-                    <input type="radio" name="bookMeetingDayType" value="single" checked onchange="toggleBookMeetingEndDate()" class="accent-orange-600">
-                    <span>วันเดียว</span>
-                  </label>
-                  <label class="inline-flex items-center gap-1.5 text-xs font-medium cursor-pointer">
-                    <input type="radio" name="bookMeetingDayType" value="multi" onchange="toggleBookMeetingEndDate()" class="accent-orange-600">
-                    <span>หลายวัน (ตั้งแต่วันที่ – ถึงวันที่)</span>
-                  </label>
+                  <label class="inline-flex items-center gap-1.5 text-xs font-medium cursor-pointer"><input type="radio" name="bookMeetingDayType" value="single" checked onchange="toggleBookMeetingEndDate()" class="accent-orange-600"><span>วันเดียว</span></label>
+                  <label class="inline-flex items-center gap-1.5 text-xs font-medium cursor-pointer"><input type="radio" name="bookMeetingDayType" value="multi" onchange="toggleBookMeetingEndDate()" class="accent-orange-600"><span>หลายวัน (ตั้งแต่วันที่ – ถึงวันที่)</span></label>
                 </div>
-                <div>
-                  <label id="bookMeetingDateLabel" class="block text-xs font-semibold text-slate-800 mb-1">วันที่ประชุม</label>
-                  <div class="flex items-center gap-1.5">
-                    <input type="text" id="bookMeetingDate" placeholder="28-12-2569" class="w-full px-3 py-2 rounded-xl border border-orange-300 bg-white text-sm">
-                    <button type="button" onclick="openThaiCalendar('bookMeetingDate')" class="px-3 py-2 rounded-xl border border-orange-300 bg-orange-100 text-orange-900"><i class="fa-regular fa-calendar-days"></i></button>
-                  </div>
-                </div>
-                <div id="bookMeetingEndDateWrap" class="hidden-el">
-                  <label class="block text-xs font-semibold text-slate-800 mb-1">ถึงวันที่</label>
-                  <div class="flex items-center gap-1.5">
-                    <input type="text" id="bookMeetingEndDate" placeholder="29-12-2569" class="w-full px-3 py-2 rounded-xl border border-orange-300 bg-white text-sm">
-                    <button type="button" onclick="openThaiCalendar('bookMeetingEndDate')" class="px-3 py-2 rounded-xl border border-orange-300 bg-orange-100 text-orange-900"><i class="fa-regular fa-calendar-days"></i></button>
-                  </div>
-                </div>
-                <div>
-                  <label class="block text-xs font-semibold text-slate-800 mb-1">ช่วงเวลา</label>
-                  <select id="bookMeetingTime" onchange="toggleCustomTime('bookMeetingTime', 'bookCustomTime')" class="w-full px-3 py-2 rounded-xl border border-orange-300 bg-white text-sm">
-                    <option value="">-- เลือกช่วงเวลา --</option>
-                    <option value="08.30 - 12.00 น.">08.30 - 12.00 น.</option>
-                    <option value="08.30 - 16.30 น.">08.30 - 16.30 น.</option>
-                    <option value="09.00 - 12.00 น.">09.00 - 12.00 น.</option>
-                    <option value="13.00 - 16.30 น.">13.00 - 16.30 น.</option>
-                    <option value="CUSTOM">กำหนดช่วงเวลาเอง...</option>
-                  </select>
-                  <input type="text" id="bookCustomTime" class="hidden-el mt-2 w-full px-3 py-2 rounded-xl border border-orange-300 bg-white text-sm">
-                </div>
-                <div>
-                  <label class="block text-xs font-semibold text-slate-800 mb-1">รูปแบบ</label>
-                  <select id="bookMeetingMode" class="w-full px-3 py-2 rounded-xl border border-orange-300 bg-white text-sm">
-                    <option value="Onsite">Onsite</option>
-                    <option value="Online">Online</option>
-                    <option value="-">-</option>
-                  </select>
-                </div>
-                <div>
-                  <label class="block text-xs font-semibold text-slate-800 mb-1">ณ</label>
-                  <input type="text" id="bookMeetingLocation" class="w-full px-3 py-2 rounded-xl border border-orange-300 bg-white text-sm">
-                </div>
+                <div><label id="bookMeetingDateLabel" class="block text-xs font-semibold text-slate-800 mb-1">วันที่ประชุม</label><div class="flex items-center gap-1.5"><input type="text" id="bookMeetingDate" placeholder="28-12-2569" class="w-full px-3 py-2 rounded-xl border border-orange-300 bg-white text-sm"><button type="button" onclick="openThaiCalendar('bookMeetingDate')" class="px-3 py-2 rounded-xl border border-orange-300 bg-orange-100 text-orange-900"><i class="fa-regular fa-calendar-days"></i></button></div></div>
+                <div id="bookMeetingEndDateWrap" class="hidden-el"><label class="block text-xs font-semibold text-slate-800 mb-1">ถึงวันที่</label><div class="flex items-center gap-1.5"><input type="text" id="bookMeetingEndDate" placeholder="29-12-2569" class="w-full px-3 py-2 rounded-xl border border-orange-300 bg-white text-sm"><button type="button" onclick="openThaiCalendar('bookMeetingEndDate')" class="px-3 py-2 rounded-xl border border-orange-300 bg-orange-100 text-orange-900"><i class="fa-regular fa-calendar-days"></i></button></div></div>
+                <div><label class="block text-xs font-semibold text-slate-800 mb-1">ช่วงเวลา</label><select id="bookMeetingTime" onchange="toggleCustomTime('bookMeetingTime', 'bookCustomTime')" class="w-full px-3 py-2 rounded-xl border border-orange-300 bg-white text-sm"><option value="">-- เลือกช่วงเวลา --</option><option value="08.30 - 12.00 น.">08.30 - 12.00 น.</option><option value="08.30 - 16.30 น.">08.30 - 16.30 น.</option><option value="09.00 - 12.00 น.">09.00 - 12.00 น.</option><option value="13.00 - 16.30 น.">13.00 - 16.30 น.</option><option value="CUSTOM">กำหนดช่วงเวลาเอง...</option></select><input type="text" id="bookCustomTime" class="hidden-el mt-2 w-full px-3 py-2 rounded-xl border border-orange-300 bg-white text-sm"></div>
+                <div><label class="block text-xs font-semibold text-slate-800 mb-1">รูปแบบ</label><select id="bookMeetingMode" class="w-full px-3 py-2 rounded-xl border border-orange-300 bg-white text-sm"><option value="Onsite">Onsite</option><option value="Online">Online</option><option value="-">-</option></select></div>
+                <div><label class="block text-xs font-semibold text-slate-800 mb-1">ณ</label><input type="text" id="bookMeetingLocation" class="w-full px-3 py-2 rounded-xl border border-orange-300 bg-white text-sm"></div>
               </div>
             </div>
 
-            <div class="md:col-span-2">
-              <label class="block text-sm font-semibold text-slate-800 mb-2">มอบหมายผู้รับผิดชอบ *</label>
-              <div id="assigneeCheckboxes" class="flex flex-wrap gap-2"></div>
-            </div>
-
-            <div id="bookResendWrap" class="md:col-span-2 hidden-el">
-              <label class="inline-flex items-center gap-2 text-sm text-sky-950 cursor-pointer font-semibold">
-                <input type="checkbox" id="bookResendLine" class="w-4 h-4 accent-sky-600">
-                <span>ส่งแจ้งเตือน LINE ซ้ำหลังแก้ไขหนังสือเล่มนี้ (ค่าเริ่มต้น: ไม่ส่งซ้ำ)</span>
-              </label>
-            </div>
-
-            <div class="md:col-span-2 flex justify-end">
-              <button type="submit" id="btnSaveBook" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-sky-700 text-white font-semibold shadow-md btn-3d">
-                <i class="fa-solid fa-paper-plane mr-2"></i>บันทึกและแจ้งเตือน LINE
-              </button>
-            </div>
+            <div class="md:col-span-2"><label class="block text-sm font-semibold text-slate-800 mb-2">มอบหมายผู้รับผิดชอบ *</label><div id="assigneeCheckboxes" class="flex flex-wrap gap-2"></div></div>
+            <div id="bookResendWrap" class="md:col-span-2 hidden-el"><label class="inline-flex items-center gap-2 text-sm text-sky-950 cursor-pointer font-semibold"><input type="checkbox" id="bookResendLine" class="w-4 h-4 accent-sky-600"><span>ส่งแจ้งเตือน LINE ซ้ำหลังแก้ไขหนังสือเล่มนี้ (ค่าเริ่มต้น: ไม่ส่งซ้ำ)</span></label></div>
+            <div class="md:col-span-2 flex justify-end"><button type="submit" id="btnSaveBook" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-sky-700 text-white font-semibold shadow-md btn-3d"><i class="fa-solid fa-paper-plane mr-2"></i>บันทึกและแจ้งเตือน LINE</button></div>
           </form>
         </div>
       </section>
@@ -338,34 +245,13 @@
           <form onsubmit="handleSendMeeting(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <input type="hidden" id="mtId">
             <div class="md:col-span-2"><label class="block text-sm font-semibold mb-1">หัวข้อการประชุม *</label><input type="text" id="mtTitle" required class="w-full px-3 py-2 rounded-xl border border-orange-300 outline-none"></div>
-
             <div class="md:col-span-2 flex flex-wrap items-center gap-4">
               <span class="text-xs font-semibold text-slate-800">จำนวนวันประชุม:</span>
-              <label class="inline-flex items-center gap-1.5 text-xs font-medium cursor-pointer">
-                <input type="radio" name="mtDayType" value="single" checked onchange="toggleMtEndDate()" class="accent-orange-600">
-                <span>วันเดียว</span>
-              </label>
-              <label class="inline-flex items-center gap-1.5 text-xs font-medium cursor-pointer">
-                <input type="radio" name="mtDayType" value="multi" onchange="toggleMtEndDate()" class="accent-orange-600">
-                <span>หลายวัน (ตั้งแต่วันที่ – ถึงวันที่)</span>
-              </label>
+              <label class="inline-flex items-center gap-1.5 text-xs font-medium cursor-pointer"><input type="radio" name="mtDayType" value="single" checked onchange="toggleMtEndDate()" class="accent-orange-600"><span>วันเดียว</span></label>
+              <label class="inline-flex items-center gap-1.5 text-xs font-medium cursor-pointer"><input type="radio" name="mtDayType" value="multi" onchange="toggleMtEndDate()" class="accent-orange-600"><span>หลายวัน (ตั้งแต่วันที่ – ถึงวันที่)</span></label>
             </div>
-
-            <div>
-              <label id="mtDateLabel" class="block text-sm font-semibold mb-1">วันที่ประชุม *</label>
-              <div class="flex items-center gap-1.5">
-                <input type="text" id="mtDate" required class="w-full px-3 py-2 rounded-xl border border-orange-300 bg-white outline-none">
-                <button type="button" onclick="openThaiCalendar('mtDate')" class="px-3 py-2 rounded-xl border border-orange-300 bg-orange-50 text-orange-800"><i class="fa-regular fa-calendar-days"></i></button>
-              </div>
-            </div>
-            <div id="mtEndDateWrap" class="hidden-el">
-              <label class="block text-sm font-semibold mb-1">ถึงวันที่</label>
-              <div class="flex items-center gap-1.5">
-                <input type="text" id="mtEndDate" class="w-full px-3 py-2 rounded-xl border border-orange-300 bg-white outline-none">
-                <button type="button" onclick="openThaiCalendar('mtEndDate')" class="px-3 py-2 rounded-xl border border-orange-300 bg-orange-50 text-orange-800"><i class="fa-regular fa-calendar-days"></i></button>
-              </div>
-            </div>
-
+            <div><label id="mtDateLabel" class="block text-sm font-semibold mb-1">วันที่ประชุม *</label><div class="flex items-center gap-1.5"><input type="text" id="mtDate" required class="w-full px-3 py-2 rounded-xl border border-orange-300 bg-white outline-none"><button type="button" onclick="openThaiCalendar('mtDate')" class="px-3 py-2 rounded-xl border border-orange-300 bg-orange-50 text-orange-800"><i class="fa-regular fa-calendar-days"></i></button></div></div>
+            <div id="mtEndDateWrap" class="hidden-el"><label class="block text-sm font-semibold mb-1">ถึงวันที่</label><div class="flex items-center gap-1.5"><input type="text" id="mtEndDate" class="w-full px-3 py-2 rounded-xl border border-orange-300 bg-white outline-none"><button type="button" onclick="openThaiCalendar('mtEndDate')" class="px-3 py-2 rounded-xl border border-orange-300 bg-orange-50 text-orange-800"><i class="fa-regular fa-calendar-days"></i></button></div></div>
             <div><label class="block text-sm font-semibold mb-1">ช่วงเวลา *</label><select id="mtTime" required onchange="toggleCustomTime('mtTime', 'mtCustomTime')" class="w-full px-3 py-2 rounded-xl border border-orange-300 bg-white outline-none"><option value="">-- เลือกช่วงเวลา --</option><option value="08.30 - 12.00 น.">08.30 - 12.00 น.</option><option value="08.30 - 16.30 น.">08.30 - 16.30 น.</option><option value="09.00 - 12.00 น.">09.00 - 12.00 น.</option><option value="13.00 - 16.30 น.">13.00 - 16.30 น.</option><option value="CUSTOM">กำหนดช่วงเวลาเอง...</option></select><input type="text" id="mtCustomTime" class="hidden-el mt-2 w-full px-3 py-2 rounded-xl border border-orange-300 bg-white outline-none"></div>
             <div><label class="block text-sm font-semibold mb-1">รูปแบบ *</label><select id="mtMode" required class="w-full px-3 py-2 rounded-xl border border-orange-300 bg-white outline-none"><option value="Onsite">Onsite</option><option value="Online">Online</option><option value="-">-</option></select></div>
             <div class="md:col-span-2"><label class="block text-sm font-semibold mb-1">ณ *</label><input type="text" id="mtLocation" required class="w-full px-3 py-2 rounded-xl border border-orange-300 outline-none"></div>
@@ -412,7 +298,6 @@
     </main>
   </div>
 
-  <!-- ปฏิทิน พ.ศ. -->
   <div id="thaiCalendarModal" class="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4 hidden-el">
     <div class="bg-white rounded-2xl shadow-2xl max-w-xs w-full p-4 space-y-3">
       <div class="flex items-center justify-between border-b pb-2"><span class="font-bold text-sm text-sky-800">เลือกวันที่ (วว-ดด-พ.ศ.)</span><button type="button" onclick="closeThaiCalendar()"><i class="fa-solid fa-xmark"></i></button></div>
@@ -423,7 +308,6 @@
     </div>
   </div>
 
-  <!-- Modal Admin -->
   <div id="adminModal" class="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4 hidden-el">
     <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 space-y-4">
       <div class="flex items-center justify-between"><h3 class="font-bold text-slate-900"><i class="fa-solid fa-shield-halved text-sky-700 mr-2"></i>เข้าสู่โหมด Admin</h3><button onclick="closeAdminModal()"><i class="fa-solid fa-xmark text-lg"></i></button></div>
@@ -439,6 +323,23 @@
   <div id="toast" class="fixed bottom-5 right-5 z-50 px-5 py-3 rounded-xl shadow-xl text-white text-sm font-medium hidden-el"></div>
 
   <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbyH0GrsDJwdzf6NG9veF7M-wo1XpY-8KfnqnHw9EAd9Rv-2gjwZAJPZg7U70PCE_hfWFQ/exec';
+
+    function apiCall(action, payload = {}) {
+      return fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action, ...payload })
+      })
+        .then(r => r.json())
+        .then(res => {
+          if (!res || !res.success) {
+            throw new Error((res && res.message) || 'เกิดข้อผิดพลาดในการเชื่อมต่อ API');
+          }
+          return res.result;
+        });
+    }
+
     let authState = { loggedIn: false, username: '', password: '', role: '', displayLabel: '' };
     let pendingTab = null;
     let currentTab = 'dashboard';
@@ -501,26 +402,18 @@
     }
 
     function stripThaiPrefixUI(nameStr) {
-      return String(nameStr || '')
-        .trim()
+      return String(nameStr || '').trim()
         .replace(/^(ว่าที่\s*ร\.?ต\.?|พ\.ต\.อ\.|พ\.ต\.ท\.|พ\.ต\.ต\.|ร\.ต\.อ\.|ร\.ต\.ท\.|ร\.ต\.ต\.|น\.ส\.|นางสาว|นาย|นาง|ดร\.)\s*/i, '')
-        .replace(/\s+/g, ' ')
-        .trim();
+        .replace(/\s+/g, ' ').trim();
     }
-
     function formatDisplayPersonName(nameStr) {
       const clean = stripThaiPrefixUI(String(nameStr || '').replace(/\(ผอ\.รพ\.สต\.\)/gi, ''));
       if (!clean) return '';
       if (clean.includes('แซงซีเยาะ') && clean.includes('วาโซะ')) return 'แซงซีเยาะ วาโซะ';
       return clean;
     }
-
-    function isFullAdmin() {
-      return authState.loggedIn && String(authState.username || '').trim().toLowerCase() === 'admin' && authState.role === 'admin';
-    }
-    function isBookAdmin() {
-      return authState.loggedIn && (isFullAdmin() || authState.role === 'book_admin');
-    }
+    function isFullAdmin() { return authState.loggedIn && String(authState.username || '').trim().toLowerCase() === 'admin' && authState.role === 'admin'; }
+    function isBookAdmin() { return authState.loggedIn && (isFullAdmin() || authState.role === 'book_admin'); }
 
     window.addEventListener('DOMContentLoaded', () => {
       applyRoleVisibility();
@@ -562,17 +455,14 @@
       const canBook = isBookAdmin();
       const canFull = isFullAdmin();
       document.body.dataset.role = canFull ? 'admin' : (canBook ? 'book_admin' : 'guest');
-
       if (!canBook && ['addBook','meeting','users'].includes(currentTab)) currentTab = 'dashboard';
       if (!canFull && ['meeting','users'].includes(currentTab)) currentTab = 'dashboard';
-
       ['dashboard','calendar','addBook','meeting','users'].forEach(t => {
         const sec = document.getElementById('sec-' + t);
         if (!sec) return;
         const allowed = (t === 'dashboard' || t === 'calendar') || (t === 'addBook' && canBook) || ((t === 'meeting' || t === 'users') && canFull);
         sec.classList.toggle('hidden-el', t !== currentTab || !allowed);
       });
-
       document.querySelectorAll('#btnExitAdmin').forEach(el => el.classList.toggle('hidden-el', !canBook));
       setAdminControlsEditable(canBook);
       document.getElementById('adminBadge').classList.toggle('hidden-el', !canBook);
@@ -605,19 +495,13 @@
       const p = document.getElementById('adminPassInput').value.trim();
       const btn = document.getElementById('btnAdminSubmit');
       btn.disabled = true;
-      google.script.run
-        .withSuccessHandler(res => {
+      apiCall('verifyAdmin', { username: u, password: p })
+        .then(res => {
           btn.disabled = false;
           if (res && res.success) {
             const uNorm = String(res.username || u).trim().toLowerCase();
             const roleNorm = (uNorm === 'admin' && res.role === 'admin') ? 'admin' : 'book_admin';
-            authState = {
-              loggedIn: true,
-              username: u,
-              password: p,
-              role: roleNorm,
-              displayLabel: roleNorm === 'admin' ? 'AdminSum' : 'AdminYoh'
-            };
+            authState = { loggedIn: true, username: u, password: p, role: roleNorm, displayLabel: roleNorm === 'admin' ? 'AdminSum' : 'AdminYoh' };
             if (pendingTab === 'addBook') currentTab = 'addBook';
             else if ((pendingTab === 'meeting' || pendingTab === 'users') && isFullAdmin()) currentTab = pendingTab;
             else currentTab = 'dashboard';
@@ -630,8 +514,7 @@
             err.classList.remove('hidden-el');
           }
         })
-        .withFailureHandler(error => { btn.disabled = false; showToast(error.message || error, 'bg-rose-600'); })
-        .verifyAdmin(u, p);
+        .catch(error => { btn.disabled = false; showToast(error.message || error, 'bg-rose-600'); });
     }
 
     function exitAdminMode(silent = false) {
@@ -648,15 +531,11 @@
       switchTab(tabName);
     }
     function updateTabButtons() {
-      const canBook = isBookAdmin();
-      const canFull = isFullAdmin();
-      const bAdd = document.getElementById('tab-addBook');
-      const bMt = document.getElementById('tab-meeting');
-      const bUsr = document.getElementById('tab-users');
+      const canBook = isBookAdmin(); const canFull = isFullAdmin();
+      const bAdd = document.getElementById('tab-addBook'); const bMt = document.getElementById('tab-meeting'); const bUsr = document.getElementById('tab-users');
       if (bAdd) { bAdd.classList.toggle('hidden-el', !canBook); bAdd.style.display = canBook ? '' : 'none'; }
       if (bMt) { bMt.classList.toggle('hidden-el', !canFull); bMt.style.display = canFull ? '' : 'none'; }
       if (bUsr) { bUsr.classList.toggle('hidden-el', !canFull); bUsr.style.display = canFull ? '' : 'none'; }
-
       ['dashboard','calendar','addBook','meeting','users'].forEach(t => {
         const btn = document.getElementById('tab-' + t);
         if (!btn) return;
@@ -674,13 +553,8 @@
       if (tab === 'calendar') renderEventCalendar();
     }
 
-    function isInvalidAckLabelUI(nameStr) {
-      const s = String(nameStr || '').trim().toLowerCase();
-      return !s || /^u[0-9a-f]{32}$/i.test(s) || INVALID_ACK_LABELS_UI.has(s);
-    }
-    function normalizeNameKey(nameStr) {
-      return stripThaiPrefixUI(String(nameStr || '').replace(/\(.*?\)/g, '')).split(/\s+/)[0].toLowerCase();
-    }
+    function isInvalidAckLabelUI(nameStr) { const s = String(nameStr || '').trim().toLowerCase(); return !s || /^u[0-9a-f]{32}$/i.test(s) || INVALID_ACK_LABELS_UI.has(s); }
+    function normalizeNameKey(nameStr) { return stripThaiPrefixUI(String(nameStr || '').replace(/\(.*?\)/g, '')).split(/\s+/)[0].toLowerCase(); }
     function parsePeopleFallback(val) {
       if (Array.isArray(val)) return val.map(x => String(x || '').trim()).filter(Boolean);
       if (!val) return [];
@@ -694,7 +568,6 @@
       const targetKey = normalizeNameKey(filterVal);
       return (peopleArr || []).some(p => String(p || '').trim() === filterVal || (targetKey && normalizeNameKey(p) === targetKey));
     }
-
     function getDashboardPeople() {
       const map = new Map();
       (appData.users || []).forEach(u => {
@@ -806,19 +679,20 @@
     }
 
     function loadData() {
-      if (typeof google === 'undefined' || !google.script || !google.script.run) { renderDashboard(); renderEventCalendar(); return; }
       const prevFilterPerson = document.getElementById('filterPerson').value || 'ALL';
       const prevCalPerson = document.getElementById('calFilterPerson').value || 'ALL';
       const checkedAssignees = Array.from(document.querySelectorAll('input[name="assignees"]:checked')).map(c => c.value);
       const checkedMt = Array.from(document.querySelectorAll('input[name="mtAttendees"]:checked')).map(c => c.value);
 
-      google.script.run
-        .withSuccessHandler(data => {
+      fetch(API_URL + '?action=getAllData')
+        .then(r => r.json())
+        .then(res => {
+          const data = (res && res.data) ? res.data : (res && res.result) ? res.result : {};
           appData = {
-            users: (data && Array.isArray(data.users)) ? data.users : [],
-            books: (data && Array.isArray(data.books)) ? data.books : [],
-            meetings: (data && Array.isArray(data.meetings)) ? data.meetings : [],
-            lineGroupId: (data && data.lineGroupId) ? data.lineGroupId : ''
+            users: Array.isArray(data.users) ? data.users : [],
+            books: Array.isArray(data.books) ? data.books : [],
+            meetings: Array.isArray(data.meetings) ? data.meetings : [],
+            lineGroupId: data.lineGroupId || ''
           };
           document.getElementById('lineGroupIdInput').value = appData.lineGroupId;
           populateFiscalFilter();
@@ -828,38 +702,29 @@
           const nextNo = getNextReceiveNo();
           if (nextNo && !document.getElementById('bookId').value) document.getElementById('bookReceiveNo').value = nextNo;
         })
-        .withFailureHandler(err => showToast('ดึงข้อมูลไม่สำเร็จ: ' + (err.message || err), 'bg-rose-600'))
-        .getAllData();
+        .catch(err => showToast('ดึงข้อมูลไม่สำเร็จ: ' + (err.message || err), 'bg-rose-600'));
     }
 
     function populatePersonSelectors(prevFilterPerson = 'ALL', prevCalPerson = 'ALL', checkedAssignees = [], checkedMt = []) {
-      const filterP = document.getElementById('filterPerson');
-      const calP = document.getElementById('calFilterPerson');
-      const assignBox = document.getElementById('assigneeCheckboxes');
-      const mtBox = document.getElementById('meetingCheckboxes');
-
+      const filterP = document.getElementById('filterPerson'); const calP = document.getElementById('calFilterPerson');
+      const assignBox = document.getElementById('assigneeCheckboxes'); const mtBox = document.getElementById('meetingCheckboxes');
       filterP.innerHTML = '<option value="ALL">ผู้รับผิดชอบ: ทั้งหมด</option>';
       calP.innerHTML = '<option value="ALL">ผู้เข้าร่วม: ทั้งหมด</option>';
       assignBox.innerHTML = ''; mtBox.innerHTML = '';
-
       getDashboardPeople().forEach(labelVal => {
         const display = formatDisplayPersonName(labelVal);
         filterP.innerHTML += `<option value="${escapeHtml(labelVal)}">${escapeHtml(display)}</option>`;
         calP.innerHTML += `<option value="${escapeHtml(labelVal)}">${escapeHtml(display)}</option>`;
-        const aChecked = checkedAssignees.includes(labelVal) ? 'checked' : '';
-        const mChecked = checkedMt.includes(labelVal) ? 'checked' : '';
-        assignBox.innerHTML += `<label class="cursor-pointer px-3 py-1.5 rounded-full border border-sky-300 bg-sky-50 text-sky-950 text-sm font-medium flex items-center gap-1.5"><input type="checkbox" name="assignees" value="${escapeHtml(labelVal)}" ${aChecked}> ${escapeHtml(display)}</label>`;
-        mtBox.innerHTML += `<label class="cursor-pointer px-3 py-1.5 rounded-full border border-orange-300 bg-orange-50 text-orange-950 text-sm font-medium flex items-center gap-1.5"><input type="checkbox" name="mtAttendees" value="${escapeHtml(labelVal)}" ${mChecked}> ${escapeHtml(display)}</label>`;
+        assignBox.innerHTML += `<label class="cursor-pointer px-3 py-1.5 rounded-full border border-sky-300 bg-sky-50 text-sky-950 text-sm font-medium flex items-center gap-1.5"><input type="checkbox" name="assignees" value="${escapeHtml(labelVal)}" ${checkedAssignees.includes(labelVal)?'checked':''}> ${escapeHtml(display)}</label>`;
+        mtBox.innerHTML += `<label class="cursor-pointer px-3 py-1.5 rounded-full border border-orange-300 bg-orange-50 text-orange-950 text-sm font-medium flex items-center gap-1.5"><input type="checkbox" name="mtAttendees" value="${escapeHtml(labelVal)}" ${checkedMt.includes(labelVal)?'checked':''}> ${escapeHtml(display)}</label>`;
       });
-
       if (Array.from(filterP.options).some(o => o.value === prevFilterPerson)) filterP.value = prevFilterPerson;
       if (Array.from(calP.options).some(o => o.value === prevCalPerson)) calP.value = prevCalPerson;
     }
 
     function getPersonPillClass(name) {
-      const styles = ['pill-orange','pill-sky','pill-emerald','pill-rose','pill-amber','pill-teal'];
-      const firstKey = normalizeNameKey(name);
-      const idx = Math.max(0, getDashboardPeople().findIndex(p => normalizeNameKey(p) === firstKey));
+      const styles = ['pill-orange','pill-sky','pill-emerald','pill-rose'];
+      const idx = Math.max(0, getDashboardPeople().findIndex(p => normalizeNameKey(p) === normalizeNameKey(name)));
       return styles[idx % styles.length];
     }
 
@@ -885,19 +750,14 @@
     function renderNotifySummaryBadge(item) {
       const entries = collectAckEntries(item);
       if (!entries.length) return `<div class="text-xs text-slate-600 font-medium">รอรับทราบ</div>`;
-      return `<div class="space-y-1.5">${entries.map(a =>
-        `<div class="px-2 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-950 leading-tight">
-          <div class="text-[11px] font-bold">✓ ${escapeHtml(a.name)}</div>
-          <div class="text-[10px] text-emerald-700 font-medium">รับทราบแล้ว${a.ackedAt ? ` · ${escapeHtml(a.ackedAt)}` : ''}</div>
-        </div>`
-      ).join('')}</div>`;
+      return `<div class="space-y-1.5">${entries.map(a => `<div class="px-2 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-950 leading-tight"><div class="text-[11px] font-bold">✓ ${escapeHtml(a.name)}</div><div class="text-[10px] text-emerald-700 font-medium">รับทราบแล้ว${a.ackedAt?` · ${escapeHtml(a.ackedAt)}`:''}</div></div>`).join('')}</div>`;
     }
 
     function renderDashboard() {
       const fy = document.getElementById('filterFiscal').value;
       const filteredBooks = appData.books.filter(b => fy === 'ALL' || b.fiscalYear === fy);
       const colors = ['from-sky-700 to-blue-600','from-emerald-700 to-teal-600','from-orange-600 to-amber-500','from-rose-700 to-orange-600','from-cyan-700 to-sky-600','from-lime-700 to-emerald-600'];
-      let html = `<div class="rounded-2xl p-4 text-white shadow-md bg-gradient-to-br ${colors[0]}"><p class="text-xs text-sky-50 font-medium">${fy === 'ALL' ? 'ทั้งหมด' : 'ปีงบ ' + escapeHtml(fy)}</p><p class="text-3xl font-bold mt-1">${filteredBooks.length}</p><p class="text-xs mt-1 font-medium">เรื่อง</p></div>`;
+      let html = `<div class="rounded-2xl p-4 text-white shadow-md bg-gradient-to-br ${colors[0]}"><p class="text-xs text-sky-50 font-medium">${fy==='ALL'?'ทั้งหมด':'ปีงบ '+escapeHtml(fy)}</p><p class="text-3xl font-bold mt-1">${filteredBooks.length}</p><p class="text-xs mt-1 font-medium">เรื่อง</p></div>`;
       getDashboardPeople().forEach((keyVal, i) => {
         const cnt = filteredBooks.filter(b => matchesPersonFilter(b.assignees, keyVal)).length;
         html += `<div onclick="document.getElementById('filterPerson').value='${escapeHtml(keyVal)}';renderBooksTable();" class="cursor-pointer rounded-2xl p-4 text-white shadow-md bg-gradient-to-br ${colors[(i+1)%colors.length]} btn-3d"><p class="text-xs font-medium truncate">${escapeHtml(formatDisplayPersonName(keyVal))}</p><p class="text-3xl font-bold mt-1">${cnt}</p><p class="text-xs mt-1 font-medium">เรื่อง</p></div>`;
@@ -919,12 +779,9 @@
         }
         return true;
       });
-
-      const tbody = document.getElementById('booksTableBody');
-      const empty = document.getElementById('emptyBooks');
+      const tbody = document.getElementById('booksTableBody'); const empty = document.getElementById('emptyBooks');
       if (!rows.length) { tbody.innerHTML = ''; empty.classList.remove('hidden-el'); return; }
       empty.classList.add('hidden-el');
-
       tbody.innerHTML = rows.map(b => {
         const assigneeList = Array.isArray(b.assignees) ? b.assignees : [];
         const names = assigneeList.length ? assigneeList.map(n => `<span class="pill-3d ${getPersonPillClass(n)}">${escapeHtml(formatDisplayPersonName(n))}</span>`).join(' ') : '<span class="text-xs text-slate-500 font-medium">-</span>';
@@ -933,18 +790,7 @@
         const meetingBadge = b.hasMeeting ? `<div class="mt-1.5 inline-flex flex-wrap items-center gap-1 px-2.5 py-0.5 rounded-lg bg-amber-100 border border-amber-400 text-xs text-amber-950 font-semibold"><i class="fa-solid fa-calendar-day"></i> ประชุม ${escapeHtml(mtRange)} ${escapeHtml(b.meetingTime||'')}${modeText}</div>` : '';
         const adminActions = isBookAdmin() ? `<button onclick="editBook('${escapeHtml(b.id)}')" class="p-1.5 rounded-lg bg-sky-100 text-sky-900 border border-sky-300 text-xs btn-3d" title="แก้ไข"><i class="fa-solid fa-pen"></i></button><button onclick="handleDeleteBook('${escapeHtml(b.id)}')" class="p-1.5 rounded-lg bg-rose-100 text-rose-800 border border-rose-300 text-xs btn-3d" title="ลบ"><i class="fa-solid fa-trash"></i></button>` : '';
         const safeUrl = (b.fileUrl && /^https:\/\//i.test(b.fileUrl)) ? b.fileUrl : '';
-        return `
-          <tr class="hover:brightness-[0.985] transition">
-            <td class="px-2.5 py-3 text-xs font-bold text-emerald-950 bg-emerald-50/90 align-top">${escapeHtml(b.receiveNo||'-')}</td>
-            <td class="px-2.5 py-3 text-xs font-semibold text-sky-950 bg-sky-50/90 align-top">${escapeHtml(b.bookNo||'-')}</td>
-            <td class="px-2.5 py-3 text-xs font-medium text-sky-950 bg-cyan-50/80 align-top">${escapeHtml(toThaiBEDate(b.sentDate))}</td>
-            <td class="px-3.5 py-3 bg-white align-top"><p class="font-bold text-slate-950 leading-snug">${escapeHtml(b.subject)}</p><p class="text-xs font-medium text-slate-700 mt-1">${linkifyText(b.agency||'-')}</p>${meetingBadge}</td>
-            <td class="px-2.5 py-3 text-xs font-medium text-emerald-950 bg-emerald-50/75 align-top">${escapeHtml(toThaiBEDate(b.receiveDate))}<br><span class="text-[10px] text-emerald-800 font-bold">ปีงบ ${escapeHtml(b.fiscalYear)}</span></td>
-            <td class="px-2.5 py-3 text-xs font-medium text-amber-950 bg-amber-50/85 align-top">${linkifyText(b.recipient||'-')}</td>
-            <td class="px-2.5 py-3 bg-orange-50/80 align-top"><div class="flex flex-wrap gap-1">${names}</div></td>
-            <td class="px-2.5 py-3 bg-teal-50/80 align-top">${renderNotifySummaryBadge(b)}</td>
-            <td class="px-2.5 py-3 text-center bg-slate-50 align-top"><div class="flex flex-col items-center gap-1.5">${safeUrl ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-900 border border-rose-300 text-xs font-bold btn-3d"><i class="fa-solid fa-file-pdf mr-1"></i>PDF</a>` : '<span class="text-xs text-slate-500">-</span>'}${adminActions ? `<div class="flex items-center gap-1">${adminActions}</div>` : ''}</div></td>
-          </tr>`;
+        return `<tr class="hover:brightness-[0.985] transition"><td class="px-2.5 py-3 text-xs font-bold text-emerald-950 bg-emerald-50/90 align-top">${escapeHtml(b.receiveNo||'-')}</td><td class="px-2.5 py-3 text-xs font-semibold text-sky-950 bg-sky-50/90 align-top">${escapeHtml(b.bookNo||'-')}</td><td class="px-2.5 py-3 text-xs font-medium text-sky-950 bg-cyan-50/80 align-top">${escapeHtml(toThaiBEDate(b.sentDate))}</td><td class="px-3.5 py-3 bg-white align-top"><p class="font-bold text-slate-950 leading-snug">${escapeHtml(b.subject)}</p><p class="text-xs font-medium text-slate-700 mt-1">${linkifyText(b.agency||'-')}</p>${meetingBadge}</td><td class="px-2.5 py-3 text-xs font-medium text-emerald-950 bg-emerald-50/75 align-top">${escapeHtml(toThaiBEDate(b.receiveDate))}<br><span class="text-[10px] text-emerald-800 font-bold">ปีงบ ${escapeHtml(b.fiscalYear)}</span></td><td class="px-2.5 py-3 text-xs font-medium text-amber-950 bg-amber-50/85 align-top">${linkifyText(b.recipient||'-')}</td><td class="px-2.5 py-3 bg-orange-50/80 align-top"><div class="flex flex-wrap gap-1">${names}</div></td><td class="px-2.5 py-3 bg-teal-50/80 align-top">${renderNotifySummaryBadge(b)}</td><td class="px-2.5 py-3 text-center bg-slate-50 align-top"><div class="flex flex-col items-center gap-1.5">${safeUrl ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-900 border border-rose-300 text-xs font-bold btn-3d"><i class="fa-solid fa-file-pdf mr-1"></i>PDF</a>` : '<span class="text-xs text-slate-500">-</span>'}${adminActions ? `<div class="flex items-center gap-1">${adminActions}</div>` : ''}</div></td></tr>`;
       }).join('');
     }
 
@@ -956,7 +802,6 @@
       }
       return Array.from(new Set(list));
     }
-
     function collectCalendarEvents() {
       const events = [];
       (appData.books || []).filter(b => b.hasMeeting || b.meetingDate).forEach(b => {
@@ -971,26 +816,18 @@
       });
       return events;
     }
-
     function eventCoversISO(ev, iso) { return ev.isoDate <= iso && iso <= (ev.isoEndDate || ev.isoDate); }
     function shiftEventCal(d) { eventCalMonth += d; if (eventCalMonth < 0) { eventCalMonth = 11; eventCalYearAD--; } else if (eventCalMonth > 11) { eventCalMonth = 0; eventCalYearAD++; } renderEventCalendar(); }
     function selectEventDay(iso) { selectedEventDateISO = iso; renderEventCalendar(); }
-
     function renderEventCalendar() {
-      const person = document.getElementById('calFilterPerson').value;
-      const mode = document.getElementById('calFilterMode').value;
+      const person = document.getElementById('calFilterPerson').value; const mode = document.getElementById('calFilterMode').value;
       const showHolidays = document.getElementById('calToggleHolidays') ? document.getElementById('calToggleHolidays').checked : true;
       const allEvents = collectCalendarEvents().map(ev => ({ ...ev, people: resolveEventPeople(ev) }));
       const events = (mode === 'HOLIDAY') ? [] : allEvents.filter(ev => matchesPersonFilter(ev.people, person) && (mode === 'ALL' || ev.mode === mode));
-      const todayISO = getTodayISO();
-      if (!selectedEventDateISO) selectedEventDateISO = todayISO;
-      const yBE = normalizeYearBE(eventCalYearAD + 543);
-      document.getElementById('eventCalTitle').textContent = `${THAI_MONTH_NAMES[eventCalMonth]} พ.ศ. ${yBE}`;
-
-      const first = new Date(eventCalYearAD, eventCalMonth, 1).getDay();
-      const days = new Date(eventCalYearAD, eventCalMonth + 1, 0).getDate();
+      const todayISO = getTodayISO(); if (!selectedEventDateISO) selectedEventDateISO = todayISO;
+      document.getElementById('eventCalTitle').textContent = `${THAI_MONTH_NAMES[eventCalMonth]} พ.ศ. ${normalizeYearBE(eventCalYearAD + 543)}`;
+      const first = new Date(eventCalYearAD, eventCalMonth, 1).getDay(); const days = new Date(eventCalYearAD, eventCalMonth + 1, 0).getDate();
       let html = '<div></div>'.repeat(first);
-
       for (let d = 1; d <= days; d++) {
         const iso = `${eventCalYearAD}-${String(eventCalMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
         const holidays = (showHolidays || mode === 'HOLIDAY') && (person === 'ALL' || mode === 'HOLIDAY') ? getOfficialHolidaysForISO(iso) : [];
@@ -1008,23 +845,15 @@
       document.getElementById('eventCalGrid').innerHTML = html;
       renderEventDayDetail(events, selectedEventDateISO, mode, person, showHolidays);
     }
-
     function renderEventDayDetail(filteredEvents, targetIso = selectedEventDateISO, filterMode = 'ALL', filterPerson = 'ALL', showHolidays = true) {
-      const box = document.getElementById('eventDetailList');
-      const iso = targetIso || getTodayISO();
+      const box = document.getElementById('eventDetailList'); const iso = targetIso || getTodayISO();
       const holidays = (showHolidays || filterMode === 'HOLIDAY') && (filterPerson === 'ALL' || filterMode === 'HOLIDAY') ? getOfficialHolidaysForISO(iso) : [];
       const list = (filterMode === 'HOLIDAY') ? [] : filteredEvents.filter(e => eventCoversISO(e, iso));
       const holidayCards = holidays.map(h => `<div class="p-3.5 rounded-xl bg-violet-50 border border-violet-300 flex items-center justify-between gap-2 shadow-sm"><div><span class="font-bold text-violet-950"><i class="fa-solid fa-landmark mr-1.5"></i>${escapeHtml(h.title)}</span><p class="text-xs text-violet-800 mt-0.5">🗓️ ${escapeHtml(toThaiBEDate(iso))}</p></div><span class="pill-3d pill-violet">วันสำคัญทางราชการ</span></div>`).join('');
       if (!holidayCards && !list.length) { box.innerHTML = `<p class="text-slate-600 font-medium">ไม่มีกิจกรรมในวันที่ ${escapeHtml(toThaiBEDate(iso))}</p>`; return; }
       const eventCards = list.map(ev => {
-        const peopleList = resolveEventPeople(ev);
-        const ackEntries = collectAckEntries(ev);
-        const ackByKey = new Map(ackEntries.map(a => [normalizeNameKey(a.name), a]));
-        const peopleBadges = peopleList.length ? peopleList.map(p => {
-          const display = formatDisplayPersonName(p);
-          const ackInfo = ackByKey.get(normalizeNameKey(p));
-          return ackInfo ? `<span class="pill-3d pill-emerald">${escapeHtml(display)} · รับทราบแล้ว${ackInfo.ackedAt ? ` เมื่อ ${escapeHtml(ackInfo.ackedAt)}` : ''}</span>` : `<span class="pill-3d pill-sky">${escapeHtml(display)}</span>`;
-        }).join(' ') : '<span class="text-xs text-slate-500">ไม่ระบุผู้รับผิดชอบ/ผู้เข้าร่วม</span>';
+        const peopleList = resolveEventPeople(ev); const ackEntries = collectAckEntries(ev); const ackByKey = new Map(ackEntries.map(a => [normalizeNameKey(a.name), a]));
+        const peopleBadges = peopleList.length ? peopleList.map(p => { const display = formatDisplayPersonName(p); const ackInfo = ackByKey.get(normalizeNameKey(p)); return ackInfo ? `<span class="pill-3d pill-emerald">${escapeHtml(display)} · รับทราบแล้ว${ackInfo.ackedAt?` เมื่อ ${escapeHtml(ackInfo.ackedAt)}`:''}</span>` : `<span class="pill-3d pill-sky">${escapeHtml(display)}</span>`; }).join(' ') : '<span class="text-xs text-slate-500">ไม่ระบุผู้รับผิดชอบ/ผู้เข้าร่วม</span>';
         const bottomLineHtml = (ev.source === 'หนังสือรับ') ? `<p class="text-xs text-slate-800"><span class="font-semibold text-slate-900">หน่วยงานส่ง:</span> ${linkifyText(ev.agency || '-')} <span class="text-slate-400 mx-1">|</span> <span class="font-semibold text-slate-900">เรียน:</span> ${linkifyText(ev.recipient || '-')}</p>` : `<p class="text-xs text-slate-800">${linkifyText(ev.details || '-')}</p>`;
         const modeLabel = (ev.mode && ev.mode !== '-') ? ` · ${escapeHtml(ev.mode)}` : '';
         return `<div class="p-4 rounded-xl bg-white border border-sky-200 space-y-2 shadow-sm"><div class="flex justify-between items-start gap-2"><span class="font-bold text-sky-950">${escapeHtml(ev.title)}</span><span class="pill-3d pill-orange">${escapeHtml(ev.source)}${modeLabel}</span></div><p class="text-xs text-slate-700">🗓️ ${escapeHtml(ev.dateDisplay || toThaiBEDate(ev.isoDate))} | ⏰ ${escapeHtml(ev.time)} | 📍 ${linkifyText(ev.location)}</p><div class="flex flex-wrap gap-1.5 items-center pt-0.5"><span class="text-xs font-semibold text-slate-700"><i class="fa-solid fa-users mr-1 text-emerald-700"></i>ผู้รับผิดชอบ/ผู้เข้าร่วม:</span>${peopleBadges}</div>${bottomLineHtml}</div>`;
@@ -1035,40 +864,30 @@
     function handlePdfSelected(file) {
       if (!isBookAdmin()) return openAdminModal('addBook');
       if (!file || file.type !== 'application/pdf') return showToast('กรุณาเลือกไฟล์ PDF เท่านั้นครับ', 'bg-rose-600');
-      const status = document.getElementById('uploadStatus');
-      const auth = getAdminAuthParams();
-      status.textContent = 'กำลังอัปโหลดและอ่าน PDF...';
+      const status = document.getElementById('uploadStatus'); const auth = getAdminAuthParams();
+      status.textContent = 'กำลังอัปโหลด PDF...';
       const reader = new FileReader();
       reader.onload = evt => {
-        google.script.run
-          .withSuccessHandler(res => {
+        apiCall('uploadAndParsePDF', { base64Data: evt.target.result.split(',')[1], fileName: file.name, username: auth.username, password: auth.password })
+          .then(res => {
             if (res && res.success) {
               document.getElementById('bookFileUrl').value = res.fileUrl || '';
               document.getElementById('bookFileId').value = res.fileId || '';
-              const p = res.parsed || {};
-              if (p.bookNo) document.getElementById('bookNo').value = p.bookNo;
-              if (p.agency) document.getElementById('bookAgency').value = p.agency;
-              if (p.sentDate) document.getElementById('bookSentDate').value = toThaiBEDate(p.sentDate);
-              if (p.subject) document.getElementById('bookSubject').value = p.subject;
-              if (p.recipient) document.getElementById('bookRecipient').value = p.recipient;
               status.textContent = res.message || 'อัปโหลดสำเร็จ';
-            } else status.textContent = (res && res.message) || 'อ่าน PDF ไม่สำเร็จ';
+            } else status.textContent = (res && res.message) || 'อัปโหลดไม่สำเร็จ';
           })
-          .withFailureHandler(err => { status.textContent = ''; handleAdminAuthError(err, 'addBook'); })
-          .uploadAndParsePDF(evt.target.result.split(',')[1], file.name, auth.username, auth.password);
+          .catch(err => { status.textContent = ''; handleAdminAuthError(err, 'addBook'); });
       };
       reader.readAsDataURL(file);
     }
 
     function handleSaveBook(e) {
-      e.preventDefault();
-      if (!isBookAdmin()) return openAdminModal('addBook');
+      e.preventDefault(); if (!isBookAdmin()) return openAdminModal('addBook');
       const assignees = Array.from(document.querySelectorAll('input[name="assignees"]:checked')).map(c => c.value);
       if (!assignees.length) return showToast('กรุณาเลือกผู้รับผิดชอบอย่างน้อย 1 คนครับ', 'bg-rose-600');
       const hasMeeting = document.getElementById('bookHasMeeting').checked;
       const dayType = document.querySelector('input[name="bookMeetingDayType"]:checked')?.value || 'single';
-      const bookId = document.getElementById('bookId').value.trim();
-      const auth = getAdminAuthParams();
+      const bookId = document.getElementById('bookId').value.trim(); const auth = getAdminAuthParams();
       const payload = {
         id: bookId, receiveNo: document.getElementById('bookReceiveNo').value.trim(), bookNo: document.getElementById('bookNo').value.trim(),
         sentDate: document.getElementById('bookSentDate').value.trim(), receiveDate: document.getElementById('bookReceiveDate').value.trim(),
@@ -1080,7 +899,9 @@
         meetingLocation: hasMeeting ? document.getElementById('bookMeetingLocation').value.trim() : '', resendLine: bookId ? document.getElementById('bookResendLine').checked : true
       };
       const btn = document.getElementById('btnSaveBook'); btn.disabled = true;
-      google.script.run.withSuccessHandler(res => { btn.disabled = false; showToast(res.message); resetBookForm(); loadData(); switchTab('dashboard'); }).withFailureHandler(err => { btn.disabled = false; handleAdminAuthError(err, 'addBook'); }).saveBook(payload, auth.username, auth.password);
+      apiCall('saveBook', { payload, username: auth.username, password: auth.password })
+        .then(res => { btn.disabled = false; showToast(res.message); resetBookForm(); loadData(); switchTab('dashboard'); })
+        .catch(err => { btn.disabled = false; handleAdminAuthError(err, 'addBook'); });
     }
 
     function resetBookForm() {
@@ -1120,7 +941,9 @@
       if (!isBookAdmin()) return openAdminModal();
       if (!confirm('ยืนยันการลบรายการหนังสือนี้หรือไม่ครับ?')) return;
       const auth = getAdminAuthParams();
-      google.script.run.withSuccessHandler(res => { showToast(res.message); loadData(); }).withFailureHandler(err => handleAdminAuthError(err, 'dashboard')).deleteBook(id, auth.username, auth.password);
+      apiCall('deleteBook', { id, username: auth.username, password: auth.password })
+        .then(res => { showToast(res.message); loadData(); })
+        .catch(err => handleAdminAuthError(err, 'dashboard'));
     }
 
     function resetMeetingForm() { document.getElementById('mtId').value = ''; document.getElementById('mtTitle').value = ''; document.getElementById('mtEndDate').value = ''; document.querySelector('input[name="mtDayType"][value="single"]').checked = true; toggleMtEndDate(); document.getElementById('mtResendWrap').classList.add('hidden-el'); setDefaultDate(); }
@@ -1139,20 +962,27 @@
       if (!isFullAdmin()) return;
       if (!confirm('ยืนยันการลบรายการแจ้งเตือนประชุมนี้หรือไม่ครับ?')) return;
       const auth = getAdminAuthParams();
-      google.script.run.withSuccessHandler(res => { showToast(res.message); loadData(); }).withFailureHandler(err => handleAdminAuthError(err, 'meeting')).deleteMeeting(id, auth.username, auth.password);
+      apiCall('deleteMeeting', { id, username: auth.username, password: auth.password })
+        .then(res => { showToast(res.message); loadData(); })
+        .catch(err => handleAdminAuthError(err, 'meeting'));
     }
     function handleSendMeeting(e) {
       e.preventDefault(); if (!isFullAdmin()) return;
       const attendees = Array.from(document.querySelectorAll('input[name="mtAttendees"]:checked')).map(c => c.value);
       const dayType = document.querySelector('input[name="mtDayType"]:checked')?.value || 'single';
       const mtId = document.getElementById('mtId').value.trim(); const auth = getAdminAuthParams();
-      google.script.run.withSuccessHandler(res => { showToast(res.message, 'bg-orange-600'); resetMeetingForm(); loadData(); }).withFailureHandler(err => handleAdminAuthError(err, 'meeting')).sendMeetingNotification({
-        id: mtId, title: document.getElementById('mtTitle').value, meetingDate: document.getElementById('mtDate').value.trim(),
-        meetingEndDate: (dayType === 'multi') ? document.getElementById('mtEndDate').value.trim() : '',
-        meetingTime: getResolvedTime('mtTime', 'mtCustomTime'), meetingMode: document.getElementById('mtMode').value,
-        location: document.getElementById('mtLocation').value, details: document.getElementById('mtDetails').value,
-        attendees, resendLine: mtId ? document.getElementById('mtResendLine').checked : true, sentBy: auth.username || 'admin'
-      }, auth.username, auth.password);
+      apiCall('sendMeetingNotification', {
+        payload: {
+          id: mtId, title: document.getElementById('mtTitle').value, meetingDate: document.getElementById('mtDate').value.trim(),
+          meetingEndDate: (dayType === 'multi') ? document.getElementById('mtEndDate').value.trim() : '',
+          meetingTime: getResolvedTime('mtTime', 'mtCustomTime'), meetingMode: document.getElementById('mtMode').value,
+          location: document.getElementById('mtLocation').value, details: document.getElementById('mtDetails').value,
+          attendees, resendLine: mtId ? document.getElementById('mtResendLine').checked : true, sentBy: auth.username || 'admin'
+        },
+        username: auth.username, password: auth.password
+      })
+        .then(res => { showToast(res.message, 'bg-orange-600'); resetMeetingForm(); loadData(); })
+        .catch(err => handleAdminAuthError(err, 'meeting'));
     }
     function renderMeetingHistory() {
       const box = document.getElementById('meetingHistory');
@@ -1164,14 +994,35 @@
         return `<div class="p-3 rounded-xl bg-orange-50/80 border border-orange-200 text-sm"><div class="flex justify-between items-start gap-2 font-semibold text-orange-950"><span>${escapeHtml(m.title)}</span><div class="flex gap-1.5"><button type="button" onclick="editMeeting('${escapeHtml(m.id)}')" class="px-2 py-1 rounded-lg bg-sky-100 text-sky-900 text-xs">แก้ไข</button><button type="button" onclick="handleDeleteMeeting('${escapeHtml(m.id)}')" class="px-2 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs">ลบ</button></div></div><p class="text-xs text-slate-700 mt-1">${escapeHtml(mtRange)} | ${escapeHtml(m.meetingTime)}${modeTxt} | ณ ${linkifyText(m.location)}</p><div class="mt-1.5">${renderNotifySummaryBadge(m)}</div></div>`;
       }).join('');
     }
-    function handleSaveGroupId(e) { e.preventDefault(); if (!isFullAdmin()) return; const auth = getAdminAuthParams(); google.script.run.withSuccessHandler(res => { showToast(res.message); loadData(); }).withFailureHandler(err => handleAdminAuthError(err, 'users')).saveLineGroupId(document.getElementById('lineGroupIdInput').value, auth.username, auth.password); }
+    function handleSaveGroupId(e) {
+      e.preventDefault(); if (!isFullAdmin()) return; const auth = getAdminAuthParams();
+      apiCall('saveLineGroupId', { groupId: document.getElementById('lineGroupIdInput').value, username: auth.username, password: auth.password })
+        .then(res => { showToast(res.message); loadData(); })
+        .catch(err => handleAdminAuthError(err, 'users'));
+    }
     function renderUsersTable() {
       if (!isFullAdmin()) { document.getElementById('usersTableBody').innerHTML = ''; return; }
       document.getElementById('usersTableBody').innerHTML = appData.users.map(u => `<tr><td class="px-3 py-2 font-medium">${escapeHtml(formatDisplayPersonName(u.fullName))}<br><span class="text-xs text-slate-600">${escapeHtml(u.position)}</span></td><td class="px-3 py-2 text-xs font-semibold">${escapeHtml(u.shortName||'-')}</td><td class="px-3 py-2 font-mono text-xs">${escapeHtml(u.lineUserId||'-')}</td><td class="px-3 py-2 text-center"><button type="button" onclick="fillUserForm('${escapeHtml(u.username)}')" class="p-1.5 rounded bg-sky-100 text-sky-900 text-xs mr-1"><i class="fa-solid fa-pen"></i></button>${!['admin','yoh'].includes(String(u.username||'').toLowerCase())?`<button type="button" onclick="handleDeleteUser('${escapeHtml(u.username)}')" class="p-1.5 rounded bg-rose-100 text-rose-800 text-xs"><i class="fa-solid fa-trash"></i></button>`:''}</td></tr>`).join('');
     }
     function fillUserForm(username) { const u = appData.users.find(x => x.username === username); if (!u) return; document.getElementById('uUsername').value = u.username; document.getElementById('uShortName').value = u.shortName; document.getElementById('uFullName').value = formatDisplayPersonName(u.fullName); document.getElementById('uPosition').value = u.position; document.getElementById('uLineId').value = u.lineUserId; }
-    function handleSaveUser(e) { e.preventDefault(); if (!isFullAdmin()) return; const auth = getAdminAuthParams(); google.script.run.withSuccessHandler(res => { showToast(res.message); e.target.reset(); loadData(); }).withFailureHandler(err => handleAdminAuthError(err, 'users')).saveUser({ username: document.getElementById('uUsername').value, shortName: document.getElementById('uShortName').value, fullName: document.getElementById('uFullName').value, position: document.getElementById('uPosition').value, role: document.getElementById('uUsername').value==='admin'?'admin':(document.getElementById('uUsername').value==='yoh'?'book_admin':'staff'), lineUserId: document.getElementById('uLineId').value }, auth.username, auth.password); }
-    function handleDeleteUser(username) { if (!isFullAdmin()) return; if (!confirm('ยืนยันการลบรายชื่อ ' + username + ' ?')) return; const auth = getAdminAuthParams(); google.script.run.withSuccessHandler(res => { showToast(res.message); loadData(); }).withFailureHandler(err => handleAdminAuthError(err, 'users')).deleteUser(username, auth.username, auth.password); }
+    function handleSaveUser(e) {
+      e.preventDefault(); if (!isFullAdmin()) return; const auth = getAdminAuthParams();
+      const uname = document.getElementById('uUsername').value;
+      apiCall('saveUser', {
+        userObj: { username: uname, shortName: document.getElementById('uShortName').value, fullName: document.getElementById('uFullName').value, position: document.getElementById('uPosition').value, role: uname==='admin'?'admin':(uname==='yoh'?'book_admin':'staff'), lineUserId: document.getElementById('uLineId').value },
+        username: auth.username, password: auth.password
+      })
+        .then(res => { showToast(res.message); e.target.reset(); loadData(); })
+        .catch(err => handleAdminAuthError(err, 'users'));
+    }
+    function handleDeleteUser(username) {
+      if (!isFullAdmin()) return;
+      if (!confirm('ยืนยันการลบรายชื่อ ' + username + ' ?')) return;
+      const auth = getAdminAuthParams();
+      apiCall('deleteUser', { targetUsername: username, username: auth.username, password: auth.password })
+        .then(res => { showToast(res.message); loadData(); })
+        .catch(err => handleAdminAuthError(err, 'users'));
+    }
   </script>
 </body>
 </html>
